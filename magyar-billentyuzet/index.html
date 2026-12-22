@@ -2,9 +2,200 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=support/">
-<title>Magyar Billentyűzet</title>
-<link rel="canonical" href="support/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magyar Billentyűzet iPhone-ra és iPadre – ékezet egy pöccintéssel</title>
+<meta name="description" content="Magyar nyelvre készült billentyűzet iPhone-ra és iPadre: ékezet pöccintéssel, automatikus ékezetjavítás, magyar szóajánlás, swipe és a telefonon futó AI szövegjavítás.">
+<link rel="canonical" href="https://futuredotsoft.github.io/magyar-billentyuzet/">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#032c42">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="hu_HU">
+<meta property="og:title" content="Magyar Billentyűzet iPhone-ra és iPadre">
+<meta property="og:description" content="Ékezet egy pöccintéssel, ékezetjavítás, magyar szóajánlás és a telefonon futó AI szövegjavítás.">
+<meta property="og:url" content="https://futuredotsoft.github.io/magyar-billentyuzet/">
+<meta property="og:image" content="https://futuredotsoft.github.io/magyar-billentyuzet/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Magyar Billentyűzet",
+  "alternateName": "Hungarian Keyboard",
+  "description": "Magyar nyelvre készült billentyűzet iPhone-ra és iPadre: ékezet pöccintéssel, automatikus ékezetjavítás, magyar szóajánlás, csúsztatásos gépelés és a telefonon futó AI szövegjavítás.",
+  "url": "https://futuredotsoft.github.io/magyar-billentyuzet/",
+  "image": "https://futuredotsoft.github.io/magyar-billentyuzet/og.jpg",
+  "downloadUrl": "https://apps.apple.com/hu/app/id6808883040",
+  "sameAs": "https://apps.apple.com/hu/app/id6808883040",
+  "operatingSystem": "iOS 26, iPadOS 26",
+  "applicationCategory": "UtilitiesApplication",
+  "inLanguage": "hu",
+  "author": { "@type": "Organization", "name": "Future Dot Soft" },
+  "offers": [
+    { "@type": "Offer", "name": "Ingyenes letöltés", "price": "0", "priceCurrency": "HUF" },
+    { "@type": "Offer", "name": "Prémium, havi", "price": "999", "priceCurrency": "HUF" },
+    { "@type": "Offer", "name": "Prémium, éves", "price": "7990", "priceCurrency": "HUF" },
+    { "@type": "Offer", "name": "Prémium, örökre", "price": "19990", "priceCurrency": "HUF" }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#fbf4e4; --card:#fffdf8; --fg:#0a2f43; --muted:#4d6672; --line:#e3d8bf; --accent:#b81f34;
+          --navy:#032c42; --navy2:#07506f; --cream:#fbf1dd; --yellow:#ffc83d; --key:#4b4b4e; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#061c29; --card:#0b2a3b; --fg:#f2ead9; --muted:#a9bcc6; --line:#1d4356; --accent:#ffc83d; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+  a { color:var(--accent); }
+  a:focus-visible, summary:focus-visible, .strip:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+  h1, h2, h3 { line-height:1.12; letter-spacing:-.02em; text-wrap:balance; margin:0; }
+  h2 { font-size:clamp(28px, 5vw, 40px); }
+  h3 { font-size:20px; letter-spacing:-.01em; margin-bottom:6px; }
+  p { margin:0 0 14px; }
+  .lead { color:var(--muted); max-width:62ch; margin:12px 0 28px; }
+
+  .hero { color:var(--cream); background:radial-gradient(circle at 70% 45%, var(--navy2), var(--navy) 65%); }
+  .hero a { color:inherit; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-top:18px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; text-decoration:none; }
+  .brand img { width:36px; height:36px; border-radius:9px; }
+  .top nav { display:flex; gap:18px; font-size:15px; }
+  .stage { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding-top:36px; padding-bottom:64px; }
+  h1 { font-size:clamp(40px, 7.2vw, 68px); font-weight:800; }
+  h1 span { color:var(--yellow); display:block; }
+  .hero p { font-size:18px; max-width:52ch; margin:20px 0 26px; }
+  .hero a.get { display:inline-block; background:var(--yellow); color:#0a2f43; font-weight:700; text-decoration:none;
+         padding:15px 26px; border-radius:14px; }
+  .hero a.get:hover { background:#ffd76e; }
+  .hero small { display:block; margin-top:14px; font-size:15px; color:#c6d5dc; }
+  video { display:block; box-sizing:content-box; object-fit:cover; width:min(calc(100% - 14px), 290px); aspect-ratio:886/1920; margin:0 auto; border-radius:34px; background:#000;
+          border:7px solid #04121b; }
+
+  section { padding:64px 0 0; }
+  .keys { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
+  .keys > div { background:var(--navy); color:var(--cream); border-radius:20px; padding:26px 20px; text-align:center; }
+  .cap { display:inline-grid; justify-items:center; background:var(--key); color:#fff; border-radius:14px; padding:10px 14px; font-size:32px; line-height:1.25; }
+  .cap b { font-weight:500; display:flex; gap:14px; } .cap i { font-style:normal; color:var(--yellow); }
+  .keys p { margin:16px 0 0; font-size:16px; }
+
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:32px 40px; margin-top:32px; }
+  .facts p { color:var(--muted); margin:0; }
+  .fix { color:var(--fg); font-weight:600; }
+
+  .strip { display:flex; gap:16px; overflow-x:auto; padding:4px 0 16px; scroll-snap-type:x proximity; }
+  .strip img { width:230px; height:auto; flex:none; border-radius:20px; scroll-snap-align:start; }
+
+  .plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:28px; }
+  .plans > div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 24px; }
+  .plans ul { padding-left:20px; margin:12px 0 0; } .plans li { margin-bottom:7px; }
+  .price { color:var(--muted); margin:0; }
+
+  details { border-top:1px solid var(--line); padding:16px 0; }
+  details:last-of-type { border-bottom:1px solid var(--line); }
+  summary { cursor:pointer; font-weight:650; font-size:18px; }
+  details p { margin:10px 0 0; color:var(--muted); max-width:68ch; }
+
+  footer { margin-top:72px; padding:26px 0 34px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+  footer .wrap { display:flex; justify-content:space-between; gap:14px 28px; flex-wrap:wrap; }
+  footer nav { display:flex; gap:18px; flex-wrap:wrap; }
+  @media (max-width:760px) {
+    .stage { grid-template-columns:1fr; gap:40px; padding-top:28px; padding-bottom:48px; }
+    .plans { grid-template-columns:1fr; }
+    section { padding-top:52px; }
+  }
+</style>
 </head>
-<body><a href="support/">Magyar Billentyűzet – Segítség</a></body>
+<body>
+<header class="hero">
+  <div class="wrap top">
+    <a class="brand" href="https://futuredotsoft.github.io/magyar-billentyuzet/"><img src="icon.png" alt="">Magyar Billentyűzet</a>
+    <nav><a href="#arak">Árak</a><a href="#gyik">Kérdések</a><a href="support/">Segítség</a></nav>
+  </div>
+  <div class="wrap stage">
+    <div>
+      <h1>Végre <span>magyarul.</span></h1>
+      <p>A Magyar Billentyűzet a Future Dot Soft appja iPhone-ra és iPadre. Magyar gépeléshez készült: az ékezetes betű egy pöccintés, a lemaradt ékezetet pótolja, és magyar szavakat ajánl.</p>
+      <a class="get" href="https://apps.apple.com/hu/app/id6808883040">Letöltés az App Store-ból</a>
+      <small>Ingyenes, reklám és regisztráció nélkül. iOS 26 vagy újabb kell hozzá.</small>
+    </div>
+    <video src="demo.mp4" poster="demo.jpg" muted loop playsinline controls preload="metadata" aria-label="Felvétel a billentyűzetről: ékezetjavítás, swipe, AI szövegjavítás, fordító, számolás és stílusok"></video>
+  </div>
+</header>
+
+<main class="wrap">
+<section>
+  <h2>Hogyan írsz vele ékezetet?</h2>
+  <p class="lead">Nem kell nyomva tartani a betűt, és nem ugrik fel menü. Megérinted a gombot, és a megfelelő irányba pöccintesz.</p>
+  <div class="keys">
+    <div><span class="cap"><i>á</i><b>a</b></span><p>Felfelé pöccintve a hosszú párja jön: <strong>á,&nbsp;é,&nbsp;í</strong>.</p></div>
+    <div><span class="cap"><b><i>ö</i><i>ó</i><i>ő</i></b><b>o</b></span><p>Az <strong>o</strong> gombon balra fel <strong>ö</strong>, felfelé <strong>ó</strong>, jobbra fel <strong>ő</strong>.</p></div>
+    <div><span class="cap"><b><i>ü</i><i>ú</i><i>ű</i></b><b>u</b></span><p>Az <strong>u</strong> gombon ugyanígy: <strong>ü, ú, ű</strong>.</p></div>
+  </div>
+  <p class="lead" style="margin-bottom:0">Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. A kiosztás QWERTZ vagy QWERTY.</p>
+</section>
+
+<section>
+  <h2>Mit tud még?</h2>
+  <div class="facts">
+    <div><h3>Automatikus ékezetjavítás</h3><p>Írhatsz ékezet nélkül is: <span class="fix">koszonom szepen → köszönöm szépen</span>. Te döntöd el, hogy csak az ékezetet pótolja, az elgépelést is javítsa, vagy semmit ne írjon át.</p></div>
+    <div><h3>Magyar szóajánlás</h3><p>Magyar szótárból ajánl, ragozott alakokat is, és megtanulja, nálad melyik szó után mi jön. Amit megtanul, a telefonodon marad.</p></div>
+    <div><h3>AI szövegjavítás a telefonon</h3><p>Pöccintsd fel az Entert, és egy magyar modell kijavítja a mondatot. Egyszer kell letölteni, utána internet nélkül működik. Prémium.</p></div>
+    <div><h3>Swipe</h3><p>Húzd végig az ujjad a betűkön, és kész a szó. Magyarul, ékezetekkel. Még béta, és ingyenes.</p></div>
+    <div><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, internet nélkül, és számológép, közvetlenül a billentyűzetben. Prémium.</p></div>
+    <div><h3>Kisegítő lehetőségek</h3><p>Magasabb billentyűzet, nagyobb betűk, hosszabb nyomva tartás és pöccintés, lassabb vagy remegő kézhez is. Ingyenes.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2 style="margin-bottom:24px">Így néz ki</h2>
+  <div class="strip" tabindex="0" role="region" aria-label="Képernyőképek, oldalra görgethető">
+    <img src="shot-1.jpg" width="460" height="999" loading="lazy" alt="Ékezetjavítás: a holnap talalkozunk szövegből holnap találkozunk lesz">
+    <img src="shot-2.jpg" width="460" height="999" loading="lazy" alt="Hagyományos kiosztás, az o gombról pöccintéssel ö, ó és ő">
+    <img src="shot-3.jpg" width="460" height="999" loading="lazy" alt="Fekvő iPhone-on és iPaden minden ékezetes betű saját gombon">
+    <img src="shot-4.jpg" width="460" height="999" loading="lazy" alt="AI szövegjavítás az Enter felpöccintésével">
+    <img src="shot-5.jpg" width="460" height="999" loading="lazy" alt="Swipe: a film szó egyetlen húzással">
+    <img src="shot-6.jpg" width="460" height="999" loading="lazy" alt="Kisegítő lehetőségek: magasabb gombok és nagyobb betűk">
+  </div>
+</section>
+
+<section id="arak">
+  <h2>Mi ingyenes, és mi prémium?</h2>
+  <div class="plans">
+    <div><h3>Ingyenes</h3><p class="price">Időkorlát és reklám nélkül</p>
+      <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul></div>
+    <div><h3>Prémium</h3><p class="price">Havi 999 Ft, évi 7990 Ft, vagy egyszer 19 990 Ft örökre</p>
+      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Kiterjesztett kiosztás, külön ö és ü gombbal</li></ul></div>
+  </div>
+  <p class="lead" style="margin-bottom:0">Az árak a magyar App Store árai (2026. december). Vásárlás előtt mindig az App Store mutatja a pontos összeget.</p>
+</section>
+
+<section>
+  <h2>Mi történik azzal, amit írsz?</h2>
+  <p class="lead" style="margin-bottom:14px">A szöveged nem hagyja el a telefonodat. A billentyűzet egyáltalán nem csatlakozik az internethez: a javítás, az ajánlás, az AI és a fordító is a készüléken fut.</p>
+  <p class="lead" style="margin:0">Két dolgot küldhet el maga az app. A használati statisztika (például hány napon használtad) alapból be van kapcsolva, név és szöveg nélkül, és bármikor kikapcsolható. A szótári szavak statisztikáját csak akkor küldi, ha külön engedélyezed. A részletek az <a href="privacy/">adatvédelmi tájékoztatóban</a> vannak (angolul).</p>
+</section>
+
+<section id="gyik">
+  <h2 style="margin-bottom:24px">Gyakori kérdések</h2>
+  <details open><summary>Hogyan lehet gyorsan ékezetes betűt írni iPhone-on?</summary><p>Az Apple magyar billentyűzetén a legtöbb ékezetes betűhöz nyomva kell tartani a gombot. A Magyar Billentyűzeten elég pöccinteni: az a gombon felfelé á, az o gombon irány szerint ö, ó vagy ő. Ha ékezet nélkül írsz, a hiányzó ékezeteket pótolja.</p></details>
+  <details><summary>Elrontja a helyes szavakat az ékezetjavítás?</summary><p>A „Csak ékezetek javítása” szinten azt a szót, ami ékezet nélkül is helyes, nem írja át, csak felajánlja a másik alakot. A „Teljes korrekció” többet javít, és ritkán tévedhet. Bármelyik javítást visszavonhatod a törlés gombbal.</p></details>
+  <details><summary>Működik internet nélkül?</summary><p>Igen. A gépeléshez, az ajánláshoz, a javításhoz és a fordításhoz nem kell internet. Az AI szövegjavítás modelljét egyszer le kell tölteni (kb. 230 MB), utána az is internet nélkül fut.</p></details>
+  <details><summary>Kötelező engedélyezni a Teljes hozzáférést?</summary><p>Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez és a matricákhoz viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez.</p></details>
+  <details><summary>Milyen készüléken fut?</summary><p>iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel. Androidra nincs.</p></details>
+  <details><summary>Hogyan kapcsolom be?</summary><p>Beállítások → Általános → Billentyűzet → Billentyűzetek → Új billentyűzet hozzáadása → Magyar Billentyűzet. Utána gépelés közben a földgömb gombbal váltasz rá. Bővebben a <a href="support/">Segítség oldalon</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>Magyar Billentyűzet, készítette a Future Dot Soft</span>
+  <nav><a href="https://apps.apple.com/hu/app/id6808883040">App Store</a><a href="support/">Segítség</a><a href="privacy/">Adatvédelem</a><a href="terms/">Feltételek</a></nav>
+</div></footer>
+<script>
+  // Plays by itself only for readers who have not asked for less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').play().catch(function () {});
+</script>
+</body>
 </html>
