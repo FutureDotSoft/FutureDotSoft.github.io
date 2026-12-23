@@ -97,7 +97,7 @@
    "name": "Lehet külön gombja az ékezetes betűknek?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. Álló iPhone-on pöccintesz, vagy a prémium kiterjesztett kiosztáson az ö és az ü külön gombot kap."
+    "text": "Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. Álló iPhone-on pöccintesz, vagy a prémium bővített kiosztáson az ö és az ü külön gombot kap."
    }
   },
   {
@@ -121,7 +121,7 @@
    "name": "Kötelező engedélyezni a Teljes hozzáférést?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez és a matricákhoz viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez."
+    "text": "Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat, viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez."
    }
   },
   {
@@ -129,7 +129,7 @@
    "name": "Milyen készüléken fut?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel. Androidra nincs."
+    "text": "iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel: az iPhone 11-től és a 2. generációs iPhone SE-től felfelé. Androidra nincs. A teljes lista: Támogatott eszközök."
    }
   },
   {
@@ -154,6 +154,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "A jelszómezőknél az iPhone magától a gyári billentyűzetre vált. Amit máshol írsz, azt a billentyűzet a telefonodon dolgozza fel, és nem küldi el."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Miért nem jelenik meg néhány appban?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Jelszómezőben az iPhone mindig a gyári billentyűzetet mutatja, és egyes appok, például banki appok, minden külső billentyűzetet letilthatnak. Ezen mi nem tudunk változtatni. A többi korlát: Amit jó előre tudni."
    }
   },
   {
@@ -216,8 +224,14 @@
          padding:15px 26px; border-radius:14px; }
   .hero a.get:hover { background:#ffd76e; }
   .hero small { display:block; margin-top:14px; font-size:15px; color:#c6d5dc; }
-  video { display:block; box-sizing:content-box; object-fit:cover; width:min(calc(100% - 14px), 350px, max(230px, calc((100vh - 170px) * .4615))); aspect-ratio:886/1920; margin:0 auto; border-radius:34px; background:#000;
-          border:7px solid #04121b; }
+  .phone { position:relative; isolation:isolate; width:min(calc(100% - 14px), 364px, max(244px, calc((100vh - 170px) * .4615 + 14px))); margin:0 auto; padding:7px; border-radius:17% / 8%; background:#04121b;
+          box-shadow:0 0 0 2px #7d8b94, 0 0 0 3px #26343d, 0 24px 60px rgba(0,0,0,.4); }
+  .phone::before, .phone::after { content:""; position:absolute; z-index:-1; width:4px; border-radius:2px; }
+  .phone::before { left:-6px; top:15%; height:22%; background:linear-gradient(#7d8b94 0 17%, transparent 0 32%, #7d8b94 0 62%, transparent 0 70%, #7d8b94 0); }
+  .phone::after { right:-6px; top:25%; height:13%; background:#7d8b94; }
+  .phone i { position:absolute; z-index:1; top:calc(7px + 1.4%); left:50%; width:29%; aspect-ratio:3.4; transform:translateX(-50%); border-radius:99px; background:#000; pointer-events:none; }
+  .phone i::after { content:""; position:absolute; right:9%; top:28%; height:44%; aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 40% 40%, #24406b, #0a111c 60%); }
+  video { display:block; object-fit:cover; width:100%; aspect-ratio:886/1920; border-radius:15.5% / 7.2%; background:#000; }
 
   section { padding:64px 0 0; }
   .keys { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
@@ -246,6 +260,39 @@
   .tag { margin:auto 20px 0; font-size:14px; font-weight:650; line-height:1; padding:7px 11px; border-radius:99px; border:1px solid var(--line); }
   .tag.pro { background:var(--yellow); border-color:var(--yellow); color:#0a2f43; }
   .fix { color:var(--fg); font-weight:600; }
+
+  .try { display:none; max-width:560px; margin:16px auto 0; background:var(--navy); color:var(--cream); border-radius:20px; padding:22px 14px 16px; }
+  .js .try { display:block; }
+  .try h3, .try p { text-align:center; margin:0 0 10px; }
+  .pick { display:flex; width:fit-content; margin:0 auto 14px; padding:4px; border:0; border-radius:14px; background:rgba(251,241,221,.12); }
+  .pick label { position:relative; cursor:pointer; } .pick input { position:absolute; inset:0; margin:0; opacity:0; cursor:pointer; }
+  .pick span { display:block; padding:9px 18px; border-radius:10px; font-size:16px; font-weight:650; line-height:1.3; }
+  .pick :checked + span { background:var(--yellow); color:#0a2f43; }
+  .pick :focus-visible + span { outline:3px solid var(--cream); outline-offset:2px; }
+  .try .typed { min-height:62px; margin:0 0 14px; padding:12px 16px; border-radius:14px; background:#fffdf8; color:#0a2f43; font-size:24px; line-height:38px; text-align:left; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .try .typed::after { content:""; display:inline-block; width:2px; height:26px; margin-left:1px; vertical-align:-5px; background:#b81f34; }
+  .pad { display:grid; gap:9px; }
+  .pad > div { display:flex; justify-content:center; gap:5px; }
+  .pad button { position:relative; flex:0 1 48px; min-width:0; height:50px; padding:0; border:0; border-radius:8px; background:var(--key); color:#fff; font-family:inherit; font-size:22px; font-weight:500; line-height:1; cursor:pointer;
+         touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent; }
+  .pad button.vowel { padding-top:13px; }
+  .pad small { position:absolute; top:5px; left:0; right:0; font-size:12px; line-height:1; letter-spacing:1px; color:var(--yellow); pointer-events:none; }
+  .pad button.wide { flex:0 1 260px; font-size:16px; } .pad button.del { flex-basis:70px; }
+  .pad button.down { background:#6d6d72; }
+  .pad button:focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+  .pad button[data-pop]::after { content:attr(data-pop); position:absolute; z-index:2; left:50%; bottom:calc(100% + 4px); width:52px; margin-left:-26px; border-radius:12px; background:var(--yellow); color:#0a2f43; font-size:32px; font-weight:600; line-height:56px; pointer-events:none; }
+  .try .fine { margin:14px 0 0; font-size:15px; color:#c6d5dc; }
+  @media (hover:none) { .try .desk { display:none; } }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+
+  .nums { display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:16px; margin:0 0 24px; }
+  .nums > div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:20px; }
+  .nums dt { font-size:32px; font-weight:750; letter-spacing:-.02em; line-height:1.2; } .nums dd { margin:4px 0 0; color:var(--muted); }
+  .how { color:var(--muted); font-size:15px; max-width:68ch; margin:0; }
+  .plain { padding-left:20px; margin:0; max-width:68ch; } .plain li { margin-bottom:12px; }
+  .devices { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:18px; }
+  .devices > div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 24px; }
+  .devices ul { list-style:none; margin:0; padding:0; } .devices li { padding:7px 0; border-top:1px solid var(--line); line-height:1.45; }
 
   .versus { border-collapse:collapse; width:100%; line-height:1.45; }
   .versus th, .versus td { text-align:left; vertical-align:top; padding:13px 14px 13px 0; border-bottom:1px solid var(--line); }
@@ -292,7 +339,7 @@
   @media (max-width:760px) {
     .hero .down { display:none; }
     .stage { grid-template-columns:1fr; gap:40px; padding-top:28px; padding-bottom:48px; }
-    .plans { grid-template-columns:1fr; }
+    .plans, .devices { grid-template-columns:1fr; }
     .costs { grid-template-columns:1fr; }
     .costs > div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; }
     .costs dd { margin:0; } .costs dd.per { flex-basis:100%; text-align:right; }
@@ -367,7 +414,7 @@
       <a class="get" href="https://apps.apple.com/hu/app/id6808883040">Letöltés az App Store-ból</a>
       <small>Ingyenes, reklám és regisztráció nélkül. iOS 26 vagy újabb kell hozzá.</small>
     </div>
-    <video src="demo.mp4" poster="demo.jpg" muted loop playsinline controls preload="metadata" aria-label="Felvétel a billentyűzetről: ékezetjavítás, swipe, AI szövegjavítás, fordító, számolás és stílusok"></video>
+    <div class="phone"><i aria-hidden="true"></i><video src="demo.mp4" poster="demo.jpg" muted loop playsinline controls preload="metadata" aria-label="Felvétel a billentyűzetről: ékezetjavítás, swipe, AI szövegjavítás, fordító, számolás és stílusok"></video></div>
   </div>
   <a class="down" href="#ekezet" aria-label="Tovább"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </div>
@@ -381,7 +428,16 @@
     <div><svg class="flick" viewBox="0 0 200 180" role="img" aria-label="ö ó ő: pöccintés az o betűről"><rect x="14" y="4" width="172" height="172" rx="22"/><g style="--n:0"><path class="arrow" d="M87 114L63 68"/><path class="arrow" transform="translate(63 68) rotate(-28)" d="M-6 7L0 0L6 7"/><g transform="translate(46 48)"><text class="acc">ö</text></g></g><g style="--n:1"><path class="arrow" d="M100 110L100 62"/><path class="arrow" transform="translate(100 62) rotate(0)" d="M-6 7L0 0L6 7"/><g transform="translate(100 42)"><text class="acc">ó</text></g></g><g style="--n:2"><path class="arrow" d="M113 114L137 68"/><path class="arrow" transform="translate(137 68) rotate(28)" d="M-6 7L0 0L6 7"/><g transform="translate(154 48)"><text class="acc">ő</text></g></g><text class="base" x="100" y="158">o</text><circle class="finger" r="15" cx="100" cy="146" style="--n:0;--x:-46px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:1;--x:0px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:2;--x:46px;--y:-88px"/></svg><p>Az <strong>o</strong> gombon balra fel <strong>ö</strong>, felfelé <strong>ó</strong>, jobbra fel <strong>ő</strong>.</p></div>
     <div><svg class="flick" viewBox="0 0 200 180" role="img" aria-label="ü ú ű: pöccintés az u betűről"><rect x="14" y="4" width="172" height="172" rx="22"/><g style="--n:0"><path class="arrow" d="M87 114L63 68"/><path class="arrow" transform="translate(63 68) rotate(-28)" d="M-6 7L0 0L6 7"/><g transform="translate(46 48)"><text class="acc">ü</text></g></g><g style="--n:1"><path class="arrow" d="M100 110L100 62"/><path class="arrow" transform="translate(100 62) rotate(0)" d="M-6 7L0 0L6 7"/><g transform="translate(100 42)"><text class="acc">ú</text></g></g><g style="--n:2"><path class="arrow" d="M113 114L137 68"/><path class="arrow" transform="translate(137 68) rotate(28)" d="M-6 7L0 0L6 7"/><g transform="translate(154 48)"><text class="acc">ű</text></g></g><text class="base" x="100" y="158">u</text><circle class="finger" r="15" cx="100" cy="146" style="--n:0;--x:-46px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:1;--x:0px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:2;--x:46px;--y:-88px"/></svg><p>Az <strong>u</strong> gombon ugyanígy: <strong>ü, ú, ű</strong>.</p></div>
   </div>
-  <p class="lead" style="margin-bottom:0">Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. A kiosztás QWERTZ vagy QWERTY.</p>
+  <div class="try" id="probald-ki" role="group" aria-labelledby="try-title">
+    <h3 id="try-title">Próbáld ki itt!</h3>
+    <fieldset class="pick"><legend class="sr">Kiosztás</legend><label><input type="radio" name="layout" value="classic" autocomplete="off" checked><span>Hagyományos</span></label><label><input type="radio" name="layout" value="wide" autocomplete="off"><span>Bővített</span></label></fieldset>
+    <p>Pöccints felfelé egy sárgával jelölt betűn. Írd le például: <strong>őszi köd</strong>.</p>
+    <p class="typed" aria-live="polite" aria-atomic="true"></p>
+    <div class="pad"></div>
+    <p class="fine about" aria-live="polite"></p>
+    <p class="fine">Amit ide írsz, ezen az oldalon marad: nem küldjük el és nem mentjük.<span class="desk"> Egér nélkül is megy: lépj egy gombra a tabulátorral, gépelj, és a magánhangzókon nyomd meg a felfelé, balra vagy jobbra nyilat.</span></p>
+  </div>
+  <p class="lead" style="margin:28px 0 0">Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. A kiosztás QWERTZ vagy QWERTY.</p>
 </section>
 
 <section id="osszehasonlitas">
@@ -409,6 +465,24 @@
     <div><img src="card-5.jpg" width="660" height="440" loading="lazy" alt="Fordító és számológép a billentyűzetben"><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, internet nélkül, és számológép, közvetlenül a billentyűzetben.</p><span class="tag pro">Prémium</span></div>
     <div><img src="card-6.jpg" width="660" height="440" loading="lazy" alt="Beállítások: magasság, betűméret, nyomva tartás ideje, pöccintés hossza"><h3>Kisegítő lehetőségek</h3><p>Magasabb billentyűzet, nagyobb betűk, hosszabb nyomva tartás és pöccintés, lassabb vagy remegő kézhez is.</p><span class="tag">Ingyenes</span></div>
   </div>
+</section>
+
+<section id="szamok">
+  <h2>Mennyire tud magyarul?</h2>
+  <p class="lead">A szótára a telefonodon van, és a ragozott alakokat is ismeri: <strong>barátaimmal, unokatestvérem, munkahelyemen, szobájukban, elmehetnénk</strong>.</p>
+  <dl class="nums">
+    <div><dt>797&nbsp;908</dt><dd>magyar szóalak a szótárban</dd></div>
+    <div><dt>10-ből 7</dt><dd>szóalakban van ékezetes betű (558&nbsp;335 darab)</dd></div>
+    <div><dt>984&nbsp;036</dt><dd>szópár segít kitalálni a következő szót</dd></div>
+  </dl>
+  <p>Ékezet nélkül írva például ezeket javítja ki magától:</p>
+  <ul class="plain">
+    <li>haromszor hivtalak tegnap → <strong>háromszor hívtalak tegnap</strong></li>
+    <li>megbeszeltuk a hetvegen → <strong>megbeszéltük a hétvégén</strong></li>
+    <li>a gyerekeimnek is jo lesz → <strong>a gyerekeimnek is jó lesz</strong></li>
+  </ul>
+  <p>A <strong>kor</strong> szót viszont nem írja át magától, mert az is helyes, ahogy a <strong>kór</strong>, a <strong>kör</strong> és a <strong>kőr</strong> is.</p>
+  <p class="how">Így mértük: a 2.1-es verzió szótárfájljában megszámoltuk a szóalakokat, az ékezetet tartalmazó alakokat és a szópárokat, a példákat pedig lefuttattuk az app javítómotorján (2026. december). A szótárban sincs benne minden szó: a hiányzót az app megtanulja, vagy te is felveheted.</p>
 </section>
 
 <section>
@@ -448,19 +522,64 @@
       <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul>
       <dl class="costs"><div><dt>Örökre</dt><dd>0&nbsp;Ft</dd></div></dl></div>
     <div><h3>Prémium</h3><p class="price">Minden, ami az ingyenesben van, és ezek:</p>
-      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Kiterjesztett kiosztás, külön ö és ü gombbal</li></ul>
+      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Bővített kiosztás, külön ö és ü gombbal</li></ul>
       <dl class="costs"><div><dt>Havi</dt><dd>999&nbsp;Ft</dd></div><div><dt>Éves</dt><dd>7990&nbsp;Ft</dd><dd class="per">kb. 666&nbsp;Ft havonta</dd></div><div><dt>Egyszer, örökre</dt><dd>19&nbsp;990&nbsp;Ft</dd></div></dl></div>
   </div>
   <p class="lead" style="margin-bottom:0">Az árak a magyar App Store árai (2026. december). Vásárlás előtt mindig az App Store mutatja a pontos összeget.</p>
 </section>
 
-<section class="privacy">
+<section class="privacy" id="adatvedelem">
   <svg class="shield" viewBox="0 0 96 112" aria-hidden="true"><path class="s" d="M48 4 88 18v34c0 27-16 46-40 56C24 98 8 79 8 52V18Z"/><path class="l" d="M36 52v-9a12 12 0 0 1 24 0v9"/><rect class="b" x="29" y="51" width="38" height="29" rx="7"/><circle class="k" cx="48" cy="65" r="4.5"/></svg>
   <div>
-  <h2>Mi történik azzal, amit írsz?</h2>
-  <p class="lead" style="margin-bottom:14px">A szöveged nem hagyja el a telefonodat. A billentyűzet egyáltalán nem csatlakozik az internethez: a javítás, az ajánlás, az AI és a fordító is a készüléken fut.</p>
+  <h2>A billentyűzet nem csatlakozik az internethez</h2>
+  <p class="lead" style="margin-bottom:14px">Egyáltalán nem, a Teljes hozzáféréssel sem. A szöveged nem hagyja el a telefonodat: a javítás, az ajánlás, az AI és a fordító is a készüléken fut.</p>
   <p class="lead" style="margin:0">Két dolgot küldhet el maga az app. A használati statisztika (például hány napon használtad) alapból be van kapcsolva, név és szöveg nélkül, és bármikor kikapcsolható. A szótári szavak statisztikáját csak akkor küldi, ha külön engedélyezed. A részletek az <a href="privacy/">adatvédelmi tájékoztatóban</a> vannak (angolul).</p>
   </div>
+</section>
+
+<section id="korlatok">
+  <h2>Amit jó előre tudni</h2>
+  <p class="lead">Van, amit az iPhone nem enged egy külső billentyűzetnek, és van, amin még dolgozunk.</p>
+  <ul class="plain">
+    <li><strong>Jelszónál a gyári billentyűzet jön.</strong> Az iPhone a jelszómezőkben magától átvált rá, utána visszakapod a miénket.</li>
+    <li><strong>Néhány app nem enged külső billentyűzetet.</strong> Ezt az adott app dönti el, például egy banki app. Ott csak a gyári billentyűzet jelenik meg.</li>
+    <li><strong>iOS 26 vagy iPadOS 26 kell hozzá.</strong> Régebbi rendszerre nem telepíthető, és Androidra nincs.</li>
+    <li><strong>Neked kell bekapcsolnod.</strong> Az iPhone Beállításaiban egyszer fel kell venned a billentyűzetek közé. Az app megmutatja, hol.</li>
+    <li><strong>Néhány funkcióhoz Teljes hozzáférés kell:</strong> a gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat. Gépelni, ékezetet írni és javíttatni nélküle is lehet.</li>
+    <li><strong>A swipe még béta.</strong> Előfordul, hogy nem azt a szót találja el, amire gondoltál.</li>
+    <li><strong>A javítás néha téved.</strong> Ilyenkor a törlés gombbal azonnal visszavonod.</li>
+    <li><strong>Az AI szövegjavítás modelljét egyszer le kell tölteni,</strong> kb. 230 MB. Utána internet nélkül működik.</li>
+  </ul>
+</section>
+
+<section id="eszkozok">
+  <h2>Támogatott eszközök</h2>
+  <p class="lead">Minden iPhone-ra és iPadre telepíthető, amelyen iOS 26, iPadOS 26 vagy újabb rendszer fut.</p>
+  <div class="devices">
+    <div><h3>iPhone</h3><ul>
+      <li>iPhone Duo</li>
+      <li>iPhone 18 Pro, iPhone 18 Pro Max</li>
+      <li>iPhone 17, iPhone 17 Pro, iPhone 17 Pro Max, iPhone 17e, iPhone Air</li>
+      <li>iPhone 16, iPhone 16 Plus, iPhone 16 Pro, iPhone 16 Pro Max, iPhone 16e</li>
+      <li>iPhone 15, iPhone 15 Plus, iPhone 15 Pro, iPhone 15 Pro Max</li>
+      <li>iPhone 14, iPhone 14 Plus, iPhone 14 Pro, iPhone 14 Pro Max</li>
+      <li>iPhone 13, iPhone 13 mini, iPhone 13 Pro, iPhone 13 Pro Max</li>
+      <li>iPhone 12, iPhone 12 mini, iPhone 12 Pro, iPhone 12 Pro Max</li>
+      <li>iPhone 11, iPhone 11 Pro, iPhone 11 Pro Max</li>
+      <li>iPhone SE (2. és 3. generáció)</li>
+    </ul></div>
+    <div><h3>iPad</h3><ul>
+      <li>iPad Pro 13 hüvelykes (M4, M5)</li>
+      <li>iPad Pro 12,9 hüvelykes (3., 4., 5. és 6. generáció)</li>
+      <li>iPad Pro 11 hüvelykes (1., 2., 3. és 4. generáció, M4, M5)</li>
+      <li>iPad Air 13 hüvelykes (M2, M3, M4)</li>
+      <li>iPad Air 11 hüvelykes (M2, M3, M4)</li>
+      <li>iPad Air (3., 4. és 5. generáció)</li>
+      <li>iPad (8., 9. és 10. generáció, A16)</li>
+      <li>iPad mini (5. és 6. generáció, A17 Pro, A20 Pro)</li>
+    </ul></div>
+  </div>
+  <p class="how">Forrás: az Apple hivatalos listái az <a href="https://support.apple.com/guide/iphone/iphe3fa5df43/26/ios/26">iPhone-okról</a> és az <a href="https://support.apple.com/guide/ipad/ipad213a25b2/26/ipados/26">iPadekről</a>, valamint az <a href="https://www.apple.com/os/ios/">iOS 27</a> és az <a href="https://www.apple.com/os/ipados/">iPadOS 27</a> oldala az újabb készülékekhez (2026. december). A lista azt mutatja, hová telepíthető az app, nem próbáltuk ki mindegyiken.</p>
 </section>
 
 <section id="gyik">
@@ -470,14 +589,15 @@
   <details><summary>Van ingyenes, reklámmentes magyar billentyűzet iPhone-ra?</summary><p>Igen. A Magyar Billentyűzet ingyen letölthető, és nincs benne reklám. Az ékezetírás, az ékezetjavítás, a szóajánlás és a swipe időkorlát nélkül ingyenes.</p></details>
   <details><summary>Kijavítja magától az ékezeteket?</summary><p>Igen. Beírod, hogy „koszonom szepen”, és „köszönöm szépen” lesz belőle. Beállíthatod, hogy csak az ékezeteket javítsa, az elgépeléseket is, vagy semmit.</p></details>
   <details><summary>Van magyar swipe iPhone-ra?</summary><p>A Magyar Billentyűzetben van: végighúzod az ujjad a betűkön, és megjelenik a szó, ékezetekkel együtt. Még béta, és ingyenes. Az Apple listáján a gyári billentyűzet csúsztatva gépelése magyarul nem szerepel.</p></details>
-  <details><summary>Lehet külön gombja az ékezetes betűknek?</summary><p>Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. Álló iPhone-on pöccintesz, vagy a prémium kiterjesztett kiosztáson az ö és az ü külön gombot kap.</p></details>
+  <details><summary>Lehet külön gombja az ékezetes betűknek?</summary><p>Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. Álló iPhone-on pöccintesz, vagy a prémium bővített kiosztáson az ö és az ü külön gombot kap.</p></details>
   <details><summary>Elrontja a helyes szavakat az ékezetjavítás?</summary><p>A „Csak ékezetek javítása” szinten azt a szót, ami ékezet nélkül is helyes, nem írja át, csak felajánlja a másik alakot. A „Teljes korrekció” többet javít, és ritkán tévedhet. Bármelyik javítást visszavonhatod a törlés gombbal.</p></details>
   <details><summary>Működik internet nélkül?</summary><p>Igen. A gépeléshez, az ajánláshoz, a javításhoz és a fordításhoz nem kell internet. Az AI szövegjavítás modelljét egyszer le kell tölteni (kb. 230 MB), utána az is internet nélkül fut.</p></details>
-  <details><summary>Kötelező engedélyezni a Teljes hozzáférést?</summary><p>Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez és a matricákhoz viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez.</p></details>
-  <details><summary>Milyen készüléken fut?</summary><p>iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel. Androidra nincs.</p></details>
+  <details><summary>Kötelező engedélyezni a Teljes hozzáférést?</summary><p>Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat, viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez.</p></details>
+  <details><summary>Milyen készüléken fut?</summary><p>iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel: az iPhone 11-től és a 2. generációs iPhone SE-től felfelé. Androidra nincs. A teljes lista: <a href="#eszkozok">Támogatott eszközök</a>.</p></details>
   <details><summary>Hogyan kapcsolom be?</summary><p>Beállítások → Általános → Billentyűzet → Billentyűzetek → Új billentyűzet hozzáadása → Magyar Billentyűzet. Utána gépelés közben a földgömb gombbal váltasz rá. Bővebben a <a href="support/">Segítség oldalon</a>.</p></details>
   <details><summary>Kötelező előfizetni?</summary><p>Nem. A gépeléshez minden ingyenes. A Prémium az AI szövegjavítást, a fordítót, a számológépet és a testreszabást adja hozzá, havi vagy éves előfizetéssel, vagy egyszeri vásárlással.</p></details>
   <details><summary>Látja a billentyűzet a jelszavaimat?</summary><p>A jelszómezőknél az iPhone magától a gyári billentyűzetre vált. Amit máshol írsz, azt a billentyűzet a telefonodon dolgozza fel, és nem küldi el.</p></details>
+  <details><summary>Miért nem jelenik meg néhány appban?</summary><p>Jelszómezőben az iPhone mindig a gyári billentyűzetet mutatja, és egyes appok, például banki appok, minden külső billentyűzetet letilthatnak. Ezen mi nem tudunk változtatni. A többi korlát: <a href="#korlatok">Amit jó előre tudni</a>.</p></details>
   <details><summary>Miért figyelmeztet az iPhone a Teljes hozzáférésnél?</summary><p>Ezt a figyelmeztetést az iPhone minden külső billentyűzetnél megmutatja. A miénk a Teljes hozzáféréssel sem csatlakozik az internethez, és nélküle is használhatod.</p></details>
   <details><summary>Milyen nyelveken lehet vele írni?</summary><p>Magyarul, és a 2.1-es verzió óta egy külön billentyűzettel finnül is. Más nyelvhez a földgömb gombbal váltasz a gyári billentyűzetre.</p></details>
   <details><summary>Ki készíti?</summary><p>A Future Dot Soft, egy magyar fejlesztő. Az appból is írhatsz neki: Támogatás → Visszajelzés küldése.</p></details>
@@ -488,14 +608,16 @@
   <table class="data"><tbody>
     <tr><th scope="row">Név</th><td>Magyar Billentyűzet (angolul: Hungarian Keyboard)</td></tr>
     <tr><th scope="row">Mi ez?</th><td>Billentyűzet app magyar gépeléshez</td></tr>
-    <tr><th scope="row">Készülék</th><td>iPhone és iPad, iOS 26 vagy iPadOS 26, vagy újabb</td></tr>
+    <tr><th scope="row">Készülék</th><td>iPhone és iPad, iOS 26 vagy iPadOS 26, vagy újabb (<a href="#eszkozok">teljes lista</a>)</td></tr>
     <tr><th scope="row">Ár</th><td>Ingyenes, reklám nélkül. Prémium: havi 999 Ft, évi 7990 Ft, vagy egyszer 19&nbsp;990&nbsp;Ft</td></tr>
     <tr><th scope="row">Ékezetírás</th><td>Pöccintéssel: á, é, í, ó, ö, ő, ú, ü, ű</td></tr>
     <tr><th scope="row">Kiosztás</th><td>QWERTZ vagy QWERTY</td></tr>
-    <tr><th scope="row">Szótár</th><td>Közel 800 ezer magyar szóalak</td></tr>
+    <tr><th scope="row">Szótár</th><td>797&nbsp;908 magyar szóalak</td></tr>
+    <tr><th scope="row">Internetkapcsolat</th><td>A billentyűzet nem csatlakozik az internethez. Maga az app név és szöveg nélküli használati statisztikát küldhet, ez kikapcsolható</td></tr>
     <tr><th scope="row">Internet nélkül</th><td>Működik: a javítás, az ajánlás, a fordító és a letöltött AI-modell is a telefonon fut</td></tr>
     <tr><th scope="row">Regisztráció</th><td>Nem kell</td></tr>
     <tr><th scope="row">Megjelent</th><td>2026. szeptember 17.</td></tr>
+    <tr><th scope="row">Frissítések</th><td><a href="https://magyarbillentyuzet.hu/verziotortenet/">Verziótörténet</a></td></tr>
     <tr><th scope="row">Készítő</th><td>Future Dot Soft</td></tr>
     <tr><th scope="row">Letöltés</th><td><a href="https://apps.apple.com/hu/app/id6808883040">App Store</a></td></tr>
   </tbody></table>
@@ -504,7 +626,7 @@
 
 <footer><div class="wrap">
   <span>Magyar Billentyűzet, készítette a Future Dot Soft</span>
-  <nav><a href="https://apps.apple.com/hu/app/id6808883040">App Store</a><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="support/">Segítség</a><a href="privacy/">Adatvédelem</a><a href="terms/">Feltételek</a></nav>
+  <nav><a href="https://apps.apple.com/hu/app/id6808883040">App Store</a><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="https://magyarbillentyuzet.hu/verziotortenet/">Verziótörténet</a><a href="support/">Segítség</a><a href="privacy/">Adatvédelem</a><a href="terms/">Feltételek</a></nav>
 </div></footer>
 <script>
   // The endless rows: they drift slowly, stop under the pointer, and can always be dragged.
@@ -546,6 +668,99 @@
       if (item && item.parentNode === row && item !== old) item.classList.add('big');
     });
   });
+  // The keyboard to try: the app's own flick distances and angles. Nothing is sent or stored.
+  (function () {
+    var box = document.querySelector('.try'), typed = box.querySelector('.typed'), pad = box.querySelector('.pad'), text = '';
+    // Flicks in order: left, up, right.
+    var layouts = {
+      classic: { rows: ['qwertzuiop', 'asdfghjkl', 'yxcvbnm'], flicks: { a: ' á ', e: ' é ', i: ' í ', o: 'öóő', u: 'üúű' },
+                 about: 'Hagyományos: az ö és az ü is pöccintéssel jön, az o és az u gombról. Ez az alap, ingyenes.' },
+      wide: { rows: ['qwertzuiop', 'asdfghjklö', 'yxcvbnmü'], flicks: { a: ' á ', e: ' é ', i: ' í ', o: ' ó ', u: ' ú ', 'ö': ' ő ', 'ü': ' ű ' },
+              about: 'Bővített: az ö és az ü külön gomb, felfelé pöccintve ő és ű. Prémium.' }
+    }, flicks;
+    function put(letter) {
+      if (letter === 'del') text = text.slice(0, -1);
+      else if (text.length < 60) text += letter;
+      typed.textContent = text;
+    }
+    function key(row, letter, label, name, kind) {
+      var button = document.createElement('button'), accents = flicks[letter];
+      button.type = 'button'; button.dataset.key = letter; button.className = kind || ''; button.textContent = label;
+      if (name) button.setAttribute('aria-label', name);
+      if (accents) {
+        button.className = 'vowel';
+        var hint = document.createElement('small');
+        hint.textContent = accents.trim(); hint.setAttribute('aria-hidden', 'true');
+        button.appendChild(hint);
+      } else if (!kind) button.tabIndex = -1; // Typed from a real keyboard instead of 21 more stops.
+      row.appendChild(button);
+    }
+    function show(name) {
+      var layout = layouts[name];
+      flicks = layout.flicks; pad.textContent = ''; box.querySelector('.about').textContent = layout.about;
+      layout.rows.forEach(function (letters, line) {
+        var row = pad.appendChild(document.createElement('div'));
+        letters.split('').forEach(function (letter) { key(row, letter, letter); });
+        if (line === 2) key(row, 'del', '⌫', 'Törlés', 'del');
+      });
+      key(pad.appendChild(document.createElement('div')), ' ', 'szóköz', '', 'wide');
+      // A screen reader cannot flick: the accented letters as plain buttons.
+      var spoken = pad.appendChild(document.createElement('div'));
+      spoken.className = 'sr';
+      'áéíóöőúüű'.split('').forEach(function (letter) { key(spoken, letter, letter); });
+    }
+    show('classic');
+    box.querySelector('.pick').addEventListener('change', function (e) { show(e.target.value); });
+
+    function read(press, x, y) {
+      var dx = x - press.x, dy = press.y - y, accents = flicks[press.letter];
+      if (!accents) return press.letter;
+      var fan = accents[0] !== ' ', far = fan ? Math.hypot(dx, dy) : dy, angle = Math.atan2(dx, dy) * 180 / Math.PI;
+      if (far < (press.now === press.letter ? 12 : 8)) return press.letter;
+      if (Math.abs(angle) <= (fan ? 30 : 35)) return accents[1];
+      return fan && Math.abs(angle) <= 105 ? accents[angle < 0 ? 0 : 2] : press.letter;
+    }
+    var presses = {}, lifted = 0;
+    pad.addEventListener('pointerdown', function (e) {
+      var button = e.target.closest('button');
+      if (!button || e.button) return;
+      button.setPointerCapture(e.pointerId);
+      var letter = button.dataset.key;
+      presses[e.pointerId] = { button: button, letter: letter, now: letter, x: e.clientX, y: e.clientY };
+      button.classList.add('down');
+      if (letter.length === 1 && letter !== ' ') button.dataset.pop = letter;
+    });
+    pad.addEventListener('pointermove', function (e) {
+      var press = presses[e.pointerId];
+      if (!press || !press.button.dataset.pop) return;
+      press.now = press.button.dataset.pop = read(press, e.clientX, e.clientY);
+    });
+    function lift(e) {
+      var press = presses[e.pointerId];
+      if (!press) return;
+      delete presses[e.pointerId];
+      press.button.classList.remove('down'); delete press.button.dataset.pop;
+      if (e.type !== 'pointerup') return;
+      lifted = performance.now();
+      put(press.button.classList.contains('vowel') ? read(press, e.clientX, e.clientY) : press.letter);
+    }
+    pad.addEventListener('pointerup', lift);
+    pad.addEventListener('pointercancel', lift);
+    // Enter, Space and screen readers click without a press of their own.
+    pad.addEventListener('click', function (e) {
+      var button = e.target.closest('button');
+      if (button && (e.detail === 0 || performance.now() - lifted > 500)) put(button.dataset.key);
+    });
+    pad.addEventListener('keydown', function (e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var accents = flicks[e.target.dataset.key], side = ['ArrowLeft', 'ArrowUp', 'ArrowRight'].indexOf(e.key);
+      if (accents && side >= 0 && accents[side] !== ' ') put(accents[side]);
+      else if (e.key === 'Backspace') put('del');
+      else if (/^[a-záéíóöőúüű]$/i.test(e.key)) put(e.key);
+      else return;
+      e.preventDefault();
+    });
+  })();
   // Plays by itself only for readers who have not asked for less motion.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').play().catch(function () {});
 </script>
