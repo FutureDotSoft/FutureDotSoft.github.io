@@ -2,20 +2,66 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Magyar Billentyűzet – Segítség</title>
 <meta name="description" content="Magyar Billentyűzet – Segítség">
 <link rel="canonical" href="https://magyarbillentyuzet.hu/support/">
 <link rel="icon" type="image/png" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
-<link rel="stylesheet" href="../../legal.css">
+<link rel="stylesheet" href="../article.css">
 </head>
 <body>
-<nav class="top">
-  <a class="brand" href="../"><img src="../icon.png" alt="">Magyar Billentyűzet</a>
-  <span class="langs"><a href="../support/">Segítség</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a></span>
-</nav>
-<article lang="hu">
+<style>
+  html { scroll-padding-top:50px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } .bar { transition:background-color .3s, box-shadow .3s; } }
+  .bar { position:sticky; top:0; z-index:10; background:#032c42; color:#fbf1dd; }
+  .bar.scrolled { box-shadow:0 6px 24px rgba(0,0,0,.28); }
+  .bar-in { max-width:1040px; min-height:66px; margin:0 auto; padding:10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); display:flex; align-items:center; gap:22px; }
+  .bar a { color:inherit; text-decoration:none; }
+  .bar .brand { font-size:18px; font-weight:700; margin-right:auto; white-space:nowrap; }
+  .bar nav { display:flex; gap:20px; font-size:16px; }
+  .bar nav a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .bar a.dl { background:#ffc83d; color:#0a2f43; font-size:16px; font-weight:700; line-height:1; padding:14px 18px; border-radius:12px; white-space:nowrap; }
+  .bar a.dl:hover { background:#ffd76e; }
+  .burger { display:none; width:44px; height:44px; padding:0; border:0; border-radius:10px; background:none; color:inherit; cursor:pointer; }
+  .burger svg { display:block; margin:auto; }
+  .bar a:focus-visible, .burger:focus-visible { outline:3px solid #ffc83d; outline-offset:3px; border-radius:10px; }
+  .bar a.dl:focus-visible { outline-color:#fbf1dd; }
+  @media (max-width:900px) {
+    .bar-in { gap:8px; padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right)); }
+    .bar .brand { font-size:16px; }
+    .bar a.dl { font-size:15px; padding:14px; }
+    .js .burger { display:block; }
+    .bar nav { order:4; }
+    .js .bar nav { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; gap:0; background:#032c42; padding:4px 16px 14px; box-shadow:0 14px 24px rgba(0,0,0,.35); }
+    .js .bar.open nav { display:flex; }
+    .bar nav a { padding:14px 4px; font-size:18px; border-top:1px solid rgba(251,241,221,.16); }
+    html:not(.js) .bar-in { flex-wrap:wrap; }
+  }
+  @media (max-width:350px) { .bar a.dl { padding:14px 11px; } }
+</style>
+<script>document.documentElement.classList.add('js');</script>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="https://magyarbillentyuzet.hu/">Magyar Billentyűzet</a>
+  <nav id="menu" aria-label="Főmenü"><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="https://magyarbillentyuzet.hu/#velemenyek">Vélemények</a><a href="https://magyarbillentyuzet.hu/#arak">Árak</a><a href="https://magyarbillentyuzet.hu/#gyik">Kérdések</a><a href="https://magyarbillentyuzet.hu/support/">Segítség</a></nav>
+  <a class="dl" href="https://apps.apple.com/hu/app/id6808883040" aria-label="Letöltés az App Store-ból">Letöltés</a>
+  <button class="burger" type="button" aria-label="Menü" aria-controls="menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<script>
+  (function () {
+    var bar = document.querySelector('.bar'), burger = bar.querySelector('.burger');
+    function open(on) { bar.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); }
+    function scrolled() { bar.classList.toggle('scrolled', scrollY > 8); }
+    addEventListener('scroll', scrolled, { passive: true }); scrolled();
+    burger.addEventListener('click', function () { open(!bar.classList.contains('open')); });
+    bar.querySelector('nav').addEventListener('click', function () { open(false); });
+    document.addEventListener('click', function (e) { if (!bar.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && bar.classList.contains('open')) { open(false); burger.focus(); }
+    });
+  })();
+</script>
+<main class="wrap doc">
 <h1>Segítség</h1>
 <p>Kérdésed van, vagy valami nem működik? Itt találod a leggyakoribb kérdéseket, lent pedig az elérhetőségünket.</p>
 <h2>A billentyűzet bekapcsolása</h2>
@@ -61,7 +107,8 @@
 <h2>Kapcsolat</h2>
 <p>Az appban is írhatsz nekünk: <strong>Támogatás → Visszajelzés küldése</strong>. Általában néhány napon belül válaszolunk.</p>
 <p>E-mail: <button type="button" class="reveal">E-mail-cím megjelenítése</button></p>
-</article>
+</main>
+<footer><div class="wrap"><nav><a href="../support/">Segítség</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a></nav></div></footer>
 <script src="../site.js"></script>
 </body>
 </html>

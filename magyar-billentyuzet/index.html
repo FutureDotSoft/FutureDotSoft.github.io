@@ -191,56 +191,79 @@
     :root { --bg:#061c29; --card:#0b2a3b; --fg:#f2ead9; --muted:#a9bcc6; --line:#1d4356; --accent:#ffc83d; }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg);
+  body { margin:0; overflow-x:clip; background:var(--bg); color:var(--fg);
          font:17px/1.6 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif; }
   .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
   a { color:var(--accent); }
-  a:focus-visible, summary:focus-visible, .strip:focus-visible, .reviews:focus-visible, .arrows button:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+  a:focus-visible, summary:focus-visible, .strip:focus-visible, .reviews:focus-visible, .facts:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
   h1, h2, h3 { line-height:1.12; letter-spacing:-.02em; text-wrap:balance; margin:0; }
   h2 { font-size:clamp(28px, 5vw, 40px); }
   h3 { font-size:20px; letter-spacing:-.01em; margin-bottom:6px; }
   p { margin:0 0 14px; }
   .lead { color:var(--muted); max-width:62ch; margin:12px 0 28px; }
 
-  .hero { color:var(--cream); background:radial-gradient(circle at 70% 45%, var(--navy2), var(--navy) 65%); }
+  .hero { display:grid; align-items:center; min-height:100vh; min-height:100svh; margin-top:-66px; padding-top:66px; position:relative; color:var(--cream); background:radial-gradient(circle at 70% 45%, var(--navy2), var(--navy) 65%); }
+  .js .bar:not(.scrolled):not(.open) { background:transparent; box-shadow:none; }
   .hero a { color:inherit; }
-  .stage { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; padding-top:36px; padding-bottom:64px; }
-  h1 { font-size:clamp(40px, 7.2vw, 68px); font-weight:800; }
+  .hero .down { position:absolute; bottom:14px; left:50%; margin-left:-22px; width:44px; height:44px; opacity:.75; } .hero .down:hover { opacity:1; }
+  .down svg { display:block; margin:10px; }
+  .stage { display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center; width:100%; padding-top:24px; padding-bottom:60px; }
+  .logo { display:block; width:clamp(84px, 11vw, 112px); height:auto; border-radius:23%; margin-bottom:26px; box-shadow:0 14px 34px rgba(0,0,0,.35); }
+  h1 { font-size:clamp(40px, 7.2vw, 80px); font-weight:800; }
   h1 span { color:var(--yellow); display:block; }
   .hero p { font-size:18px; max-width:52ch; margin:20px 0 26px; }
   .hero a.get { display:inline-block; background:var(--yellow); color:#0a2f43; font-weight:700; text-decoration:none;
          padding:15px 26px; border-radius:14px; }
   .hero a.get:hover { background:#ffd76e; }
   .hero small { display:block; margin-top:14px; font-size:15px; color:#c6d5dc; }
-  video { display:block; box-sizing:content-box; object-fit:cover; width:min(calc(100% - 14px), 290px); aspect-ratio:886/1920; margin:0 auto; border-radius:34px; background:#000;
+  video { display:block; box-sizing:content-box; object-fit:cover; width:min(calc(100% - 14px), 350px, max(230px, calc((100vh - 170px) * .4615))); aspect-ratio:886/1920; margin:0 auto; border-radius:34px; background:#000;
           border:7px solid #04121b; }
 
   section { padding:64px 0 0; }
   .keys { display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:16px; }
   .keys > div { background:var(--navy); color:var(--cream); border-radius:20px; padding:26px 20px; text-align:center; }
-  .cap { display:inline-grid; justify-items:center; background:var(--key); color:#fff; border-radius:14px; padding:10px 14px; font-size:32px; line-height:1.25; }
-  .cap b { font-weight:500; display:flex; gap:14px; } .cap i { font-style:normal; color:var(--yellow); }
+  .flick { display:block; width:200px; max-width:100%; height:auto; margin:0 auto; }
+  .flick rect { fill:var(--key); } .flick text { text-anchor:middle; font-size:38px; font-weight:500; fill:#fff; }
+  .flick .acc { fill:var(--yellow); }
+  .flick .arrow { fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; opacity:.55; }
+  .flick .finger { fill:#fff; opacity:0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flick { --t:6s; } .flick.solo { --t:2.6s; }
+    .flick .finger { animation:flick var(--t) calc(var(--n) * 2s) infinite backwards; }
+    .flick .acc { animation:pop var(--t) calc(var(--n) * 2s) infinite backwards; }
+    .flick.solo .finger { animation-name:flick-solo; } .flick.solo .acc { animation-name:pop-solo; }
+  }
+  @keyframes flick { 0% { opacity:0; } 4%, 9% { opacity:.5; transform:none; } 17%, 24% { opacity:.5; transform:translate(var(--x), var(--y)); } 29%, 100% { opacity:0; transform:translate(var(--x), var(--y)); } }
+  @keyframes pop { 0%, 14% { transform:none; } 19%, 26% { transform:scale(1.2); } 32%, 100% { transform:none; } }
+  @keyframes flick-solo { 0% { opacity:0; } 9%, 21% { opacity:.5; transform:none; } 39%, 55% { opacity:.5; transform:translate(var(--x), var(--y)); } 67%, 100% { opacity:0; transform:translate(var(--x), var(--y)); } }
+  @keyframes pop-solo { 0%, 32% { transform:none; } 44%, 60% { transform:scale(1.2); } 74%, 100% { transform:none; } }
   .keys p { margin:16px 0 0; font-size:16px; }
 
-  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:32px 40px; margin-top:32px; }
-  .facts p { color:var(--muted); margin:0; }
+  .facts { display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:20px; margin-top:28px; }
+  .facts > div { display:flex; flex-direction:column; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; padding-bottom:20px; }
+  .facts img { display:block; width:100%; height:auto; margin-bottom:18px; }
+  .facts h3, .facts p { padding:0 20px; } .facts p { color:var(--muted); margin:0 0 14px; }
+  .tag { margin:auto 20px 0; font-size:14px; font-weight:650; line-height:1; padding:7px 11px; border-radius:99px; border:1px solid var(--line); }
+  .tag.pro { background:var(--yellow); border-color:var(--yellow); color:#0a2f43; }
   .fix { color:var(--fg); font-weight:600; }
 
   .versus { border-collapse:collapse; width:100%; line-height:1.45; }
   .versus th, .versus td { text-align:left; vertical-align:top; padding:13px 14px 13px 0; border-bottom:1px solid var(--line); }
   .versus th:last-child, .versus td:last-child { background:var(--card); padding-left:16px; }
 
-  .strip { display:flex; gap:16px; overflow-x:auto; padding:4px 0 16px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
-  .strip img { width:230px; height:auto; flex:none; border-radius:20px; scroll-snap-align:start; }
+  .flow { display:flex; overflow-x:auto; scrollbar-width:none; padding:28px; --fade:linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent); -webkit-mask-image:var(--fade); mask-image:var(--fade); }
+  .flow::-webkit-scrollbar { display:none; }
+  .flow > * { flex:none; transition:transform .25s ease; cursor:pointer; }
+  .flow > .big { transform:scale(1.09); position:relative; z-index:1; }
+  @media (hover:hover) { .flow > :hover { transform:scale(1.09); position:relative; z-index:1; } .reviews > :hover { transform:scale(1.04); } }
+  .reviews > .big { transform:scale(1.04); }
+  .strip { gap:36px; } .strip img { width:240px; height:auto; border-radius:22px; }
 
-  .reviews { display:flex; gap:16px; overflow-x:auto; padding:4px 0 16px; scroll-snap-type:x mandatory; scrollbar-width:none; }
-  .reviews::-webkit-scrollbar { display:none; }
-  .reviews blockquote { flex:none; width:min(320px, 84vw); margin:0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 22px 18px; scroll-snap-align:start; }
+  .reviews { gap:24px; padding-top:14px; padding-bottom:22px; }
+  .reviews blockquote { width:min(340px, 80vw); margin:0; background:var(--card); border:1px solid var(--line); border-radius:20px; padding:22px 22px 18px; }
   .reviews h3 { font-size:18px; } .reviews p { margin:0; }
   .reviews .stars { color:#a86400; font-size:19px; letter-spacing:2px; margin-bottom:8px; }
-  .arrows { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .arrows button { width:44px; height:44px; border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); font-size:20px; cursor:pointer; }
-  .arrows a { margin-left:8px; }
+  .more { margin:6px 0 0; }
   .data { border-collapse:collapse; width:100%; margin-top:24px; }
   .data th, .data td { text-align:left; vertical-align:top; padding:12px 16px 12px 0; border-bottom:1px solid var(--line); }
   .data th { width:34%; font-weight:650; }
@@ -248,7 +271,15 @@
   .plans { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:28px; }
   .plans > div { background:var(--card); border:1px solid var(--line); border-radius:20px; padding:26px 24px; }
   .plans ul { padding-left:20px; margin:12px 0 0; } .plans li { margin-bottom:7px; }
+  .plans > div { display:flex; flex-direction:column; } .plans ul { margin-bottom:24px; }
+  .costs { display:grid; grid-template-columns:repeat(auto-fit, minmax(118px, 1fr)); gap:10px; margin:auto 0 0; }
+  .costs > div { border:1px solid var(--line); border-radius:14px; padding:13px 14px; background:var(--bg); }
+  .costs dt { color:var(--muted); font-size:15px; } .costs dd { margin:2px 0 0; font-size:23px; font-weight:750; letter-spacing:-.01em; } .costs dd.per { font-size:14px; font-weight:400; letter-spacing:0; color:var(--muted); }
   .price { color:var(--muted); margin:0; }
+
+  .privacy { display:flex; align-items:center; gap:40px; }
+  .shield { flex:none; width:clamp(92px, 15vw, 150px); height:auto; }
+  .shield .s { fill:var(--navy2); stroke:var(--yellow); stroke-width:4; stroke-linejoin:round; } .shield .l { fill:none; stroke:var(--cream); stroke-width:6; } .shield .b { fill:var(--cream); } .shield .k { fill:var(--navy2); }
 
   details { border-top:1px solid var(--line); padding:16px 0; }
   details:last-of-type { border-bottom:1px solid var(--line); }
@@ -259,8 +290,18 @@
   footer .wrap { display:flex; justify-content:space-between; gap:14px 28px; flex-wrap:wrap; }
   footer nav { display:flex; gap:18px; flex-wrap:wrap; }
   @media (max-width:760px) {
+    .hero .down { display:none; }
     .stage { grid-template-columns:1fr; gap:40px; padding-top:28px; padding-bottom:48px; }
     .plans { grid-template-columns:1fr; }
+    .costs { grid-template-columns:1fr; }
+    .costs > div { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; }
+    .costs dd { margin:0; } .costs dd.per { flex-basis:100%; text-align:right; }
+    .privacy { display:block; position:relative; }
+    .shield { position:absolute; left:0; top:50px; width:32px; } .privacy h2 { padding-left:44px; }
+    .flow { margin:0 -20px; padding-left:20px; padding-right:20px; -webkit-mask-image:none; mask-image:none; }
+    .facts { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:14px; margin-left:-20px; margin-right:-20px; padding:0 20px; scroll-padding-left:20px; }
+    .facts::-webkit-scrollbar { display:none; }
+    .facts > div { flex:none; width:min(300px, 82vw); scroll-snap-align:start; }
     section { padding-top:52px; }
     .versus { font-size:15px; } .versus th, .versus td { padding-right:9px; }
   }
@@ -268,12 +309,13 @@
 </head>
 <body>
 <style>
-  html { scroll-padding-top:76px; }
+  html { scroll-padding-top:50px; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior:smooth; } .bar { transition:background-color .3s, box-shadow .3s; } }
   .bar { position:sticky; top:0; z-index:10; background:#032c42; color:#fbf1dd; }
-  .bar-in { max-width:1040px; margin:0 auto; padding:10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); display:flex; align-items:center; gap:22px; }
+  .bar.scrolled { box-shadow:0 6px 24px rgba(0,0,0,.28); }
+  .bar-in { max-width:1040px; min-height:66px; margin:0 auto; padding:10px max(20px, env(safe-area-inset-right)) 10px max(20px, env(safe-area-inset-left)); display:flex; align-items:center; gap:22px; }
   .bar a { color:inherit; text-decoration:none; }
-  .bar .brand { display:flex; align-items:center; gap:10px; font-size:17px; font-weight:700; margin-right:auto; white-space:nowrap; }
-  .bar .brand img { width:36px; height:36px; border-radius:9px; }
+  .bar .brand { font-size:18px; font-weight:700; margin-right:auto; white-space:nowrap; }
   .bar nav { display:flex; gap:20px; font-size:16px; }
   .bar nav a:hover { text-decoration:underline; text-underline-offset:4px; }
   .bar a.dl { background:#ffc83d; color:#0a2f43; font-size:16px; font-weight:700; line-height:1; padding:14px 18px; border-radius:12px; white-space:nowrap; }
@@ -284,7 +326,7 @@
   .bar a.dl:focus-visible { outline-color:#fbf1dd; }
   @media (max-width:900px) {
     .bar-in { gap:8px; padding-left:max(16px, env(safe-area-inset-left)); padding-right:max(10px, env(safe-area-inset-right)); }
-    .bar .brand { font-size:15px; gap:8px; }
+    .bar .brand { font-size:16px; }
     .bar a.dl { font-size:15px; padding:14px; }
     .js .burger { display:block; }
     .bar nav { order:4; }
@@ -293,11 +335,11 @@
     .bar nav a { padding:14px 4px; font-size:18px; border-top:1px solid rgba(251,241,221,.16); }
     html:not(.js) .bar-in { flex-wrap:wrap; }
   }
-  @media (max-width:350px) { .bar .brand span { display:none; } }
+  @media (max-width:350px) { .bar a.dl { padding:14px 11px; } }
 </style>
 <script>document.documentElement.classList.add('js');</script>
 <header class="bar"><div class="bar-in">
-  <a class="brand" href="https://magyarbillentyuzet.hu/" aria-label="Magyar Billentyűzet, főoldal"><img src="icon.png" alt=""><span>Magyar Billentyűzet</span></a>
+  <a class="brand" href="https://magyarbillentyuzet.hu/">Magyar Billentyűzet</a>
   <nav id="menu" aria-label="Főmenü"><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="https://magyarbillentyuzet.hu/#velemenyek">Vélemények</a><a href="https://magyarbillentyuzet.hu/#arak">Árak</a><a href="https://magyarbillentyuzet.hu/#gyik">Kérdések</a><a href="https://magyarbillentyuzet.hu/support/">Segítség</a></nav>
   <a class="dl" href="https://apps.apple.com/hu/app/id6808883040" aria-label="Letöltés az App Store-ból">Letöltés</a>
   <button class="burger" type="button" aria-label="Menü" aria-controls="menu" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -306,6 +348,8 @@
   (function () {
     var bar = document.querySelector('.bar'), burger = bar.querySelector('.burger');
     function open(on) { bar.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); }
+    function scrolled() { bar.classList.toggle('scrolled', scrollY > 8); }
+    addEventListener('scroll', scrolled, { passive: true }); scrolled();
     burger.addEventListener('click', function () { open(!bar.classList.contains('open')); });
     bar.querySelector('nav').addEventListener('click', function () { open(false); });
     document.addEventListener('click', function (e) { if (!bar.contains(e.target)) open(false); });
@@ -317,6 +361,7 @@
 <div class="hero">
   <div class="wrap stage">
     <div>
+      <img class="logo" src="icon.png" width="112" height="112" alt="">
       <h1>Végre <span>magyarul.</span></h1>
       <p>A Magyar Billentyűzet a Future Dot Soft appja iPhone-ra és iPadre. Magyar gépeléshez készült: az ékezetes betű egy pöccintés, a lemaradt ékezetet pótolja, és magyar szavakat ajánl.</p>
       <a class="get" href="https://apps.apple.com/hu/app/id6808883040">Letöltés az App Store-ból</a>
@@ -324,16 +369,17 @@
     </div>
     <video src="demo.mp4" poster="demo.jpg" muted loop playsinline controls preload="metadata" aria-label="Felvétel a billentyűzetről: ékezetjavítás, swipe, AI szövegjavítás, fordító, számolás és stílusok"></video>
   </div>
+  <a class="down" href="#ekezet" aria-label="Tovább"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
 </div>
 
 <main class="wrap">
-<section>
+<section id="ekezet">
   <h2>Hogyan írsz vele ékezetet?</h2>
   <p class="lead">A betűről egy aprót felfelé pöccintesz, és kész. Sokkal gyorsabb, mint a hosszú nyomás, mert nem kell várni a menüre.</p>
   <div class="keys">
-    <div><span class="cap"><i>á</i><b>a</b></span><p>Felfelé pöccintve a hosszú párja jön: <strong>á,&nbsp;é,&nbsp;í</strong>.</p></div>
-    <div><span class="cap"><b><i>ö</i><i>ó</i><i>ő</i></b><b>o</b></span><p>Az <strong>o</strong> gombon balra fel <strong>ö</strong>, felfelé <strong>ó</strong>, jobbra fel <strong>ő</strong>.</p></div>
-    <div><span class="cap"><b><i>ü</i><i>ú</i><i>ű</i></b><b>u</b></span><p>Az <strong>u</strong> gombon ugyanígy: <strong>ü, ú, ű</strong>.</p></div>
+    <div><svg class="flick solo" viewBox="0 0 200 180" role="img" aria-label="á: pöccintés az a betűről"><rect x="58" y="4" width="84" height="172" rx="22"/><g style="--n:0"><path class="arrow" d="M100 110L100 62"/><path class="arrow" transform="translate(100 62) rotate(0)" d="M-6 7L0 0L6 7"/><g transform="translate(100 42)"><text class="acc">á</text></g></g><text class="base" x="100" y="158">a</text><circle class="finger" r="15" cx="100" cy="146" style="--n:0;--x:0px;--y:-88px"/></svg><p>Felfelé pöccintve a hosszú párja jön: <strong>á,&nbsp;é,&nbsp;í</strong>.</p></div>
+    <div><svg class="flick" viewBox="0 0 200 180" role="img" aria-label="ö ó ő: pöccintés az o betűről"><rect x="14" y="4" width="172" height="172" rx="22"/><g style="--n:0"><path class="arrow" d="M87 114L63 68"/><path class="arrow" transform="translate(63 68) rotate(-28)" d="M-6 7L0 0L6 7"/><g transform="translate(46 48)"><text class="acc">ö</text></g></g><g style="--n:1"><path class="arrow" d="M100 110L100 62"/><path class="arrow" transform="translate(100 62) rotate(0)" d="M-6 7L0 0L6 7"/><g transform="translate(100 42)"><text class="acc">ó</text></g></g><g style="--n:2"><path class="arrow" d="M113 114L137 68"/><path class="arrow" transform="translate(137 68) rotate(28)" d="M-6 7L0 0L6 7"/><g transform="translate(154 48)"><text class="acc">ő</text></g></g><text class="base" x="100" y="158">o</text><circle class="finger" r="15" cx="100" cy="146" style="--n:0;--x:-46px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:1;--x:0px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:2;--x:46px;--y:-88px"/></svg><p>Az <strong>o</strong> gombon balra fel <strong>ö</strong>, felfelé <strong>ó</strong>, jobbra fel <strong>ő</strong>.</p></div>
+    <div><svg class="flick" viewBox="0 0 200 180" role="img" aria-label="ü ú ű: pöccintés az u betűről"><rect x="14" y="4" width="172" height="172" rx="22"/><g style="--n:0"><path class="arrow" d="M87 114L63 68"/><path class="arrow" transform="translate(63 68) rotate(-28)" d="M-6 7L0 0L6 7"/><g transform="translate(46 48)"><text class="acc">ü</text></g></g><g style="--n:1"><path class="arrow" d="M100 110L100 62"/><path class="arrow" transform="translate(100 62) rotate(0)" d="M-6 7L0 0L6 7"/><g transform="translate(100 42)"><text class="acc">ú</text></g></g><g style="--n:2"><path class="arrow" d="M113 114L137 68"/><path class="arrow" transform="translate(137 68) rotate(28)" d="M-6 7L0 0L6 7"/><g transform="translate(154 48)"><text class="acc">ű</text></g></g><text class="base" x="100" y="158">u</text><circle class="finger" r="15" cx="100" cy="146" style="--n:0;--x:-46px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:1;--x:0px;--y:-88px"/><circle class="finger" r="15" cx="100" cy="146" style="--n:2;--x:46px;--y:-88px"/></svg><p>Az <strong>u</strong> gombon ugyanígy: <strong>ü, ú, ű</strong>.</p></div>
   </div>
   <p class="lead" style="margin-bottom:0">Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. A kiosztás QWERTZ vagy QWERTY.</p>
 </section>
@@ -355,32 +401,36 @@
 
 <section>
   <h2>Mit tud még?</h2>
-  <div class="facts">
-    <div><h3>Automatikus ékezetjavítás</h3><p>Írhatsz ékezet nélkül is: <span class="fix">koszonom szepen → köszönöm szépen</span>. Te döntöd el, hogy csak az ékezetet pótolja, az elgépelést is javítsa, vagy semmit ne írjon át.</p></div>
-    <div><h3>Magyar szóajánlás</h3><p>Magyar szótárból ajánl, ragozott alakokat is, és megtanulja, nálad melyik szó után mi jön. Amit megtanul, a telefonodon marad.</p></div>
-    <div><h3>AI szövegjavítás a telefonon</h3><p>Pöccintsd fel az Entert, és egy magyar modell kijavítja a mondatot. Egyszer kell letölteni, utána internet nélkül működik. Prémium.</p></div>
-    <div><h3>Swipe</h3><p>Húzd végig az ujjad a betűkön, és kész a szó. Magyarul, ékezetekkel. Még béta, és ingyenes.</p></div>
-    <div><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, internet nélkül, és számológép, közvetlenül a billentyűzetben. Prémium.</p></div>
-    <div><h3>Kisegítő lehetőségek</h3><p>Magasabb billentyűzet, nagyobb betűk, hosszabb nyomva tartás és pöccintés, lassabb vagy remegő kézhez is. Ingyenes.</p></div>
+  <div class="facts" tabindex="0" role="region" aria-label="Funkciók, telefonon oldalra húzható">
+    <div><img src="card-1.jpg" width="660" height="440" loading="lazy" alt="A koszonom szepen, a holnap talalkozunk és a kerlek irj vissza szövegből ékezetes szöveg lesz"><h3>Automatikus ékezetjavítás</h3><p>Írhatsz ékezet nélkül is: <span class="fix">koszonom szepen → köszönöm szépen</span>. Te döntöd el, hogy csak az ékezetet pótolja, az elgépelést is javítsa, vagy semmit ne írjon át.</p><span class="tag">Ingyenes</span></div>
+    <div><img src="card-2.jpg" width="660" height="440" loading="lazy" alt="Az ajánlósáv a köszönöm szó után: hogy, szépen, válaszát"><h3>Magyar szóajánlás</h3><p>Magyar szótárból ajánl, ragozott alakokat is, és megtanulja, nálad melyik szó után mi jön. Amit megtanul, a telefonodon marad.</p><span class="tag">Ingyenes</span></div>
+    <div><img src="card-3.jpg" width="660" height="440" loading="lazy" alt="A ha nem megy a helyesiras majd az ai segit mondat kijavítva"><h3>AI szövegjavítás a telefonon</h3><p>Pöccintsd fel az Entert, és egy magyar modell kijavítja a mondatot. Egyszer kell letölteni, utána internet nélkül működik.</p><span class="tag pro">Prémium</span></div>
+    <div><img src="card-4.jpg" width="660" height="440" loading="lazy" alt="A film szó egyetlen húzással a billentyűzeten"><h3>Swipe</h3><p>Húzd végig az ujjad a betűkön, és kész a szó. Magyarul, ékezetekkel. </p><span class="tag">Ingyenes, béta</span></div>
+    <div><img src="card-5.jpg" width="660" height="440" loading="lazy" alt="Fordító és számológép a billentyűzetben"><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, internet nélkül, és számológép, közvetlenül a billentyűzetben.</p><span class="tag pro">Prémium</span></div>
+    <div><img src="card-6.jpg" width="660" height="440" loading="lazy" alt="Beállítások: magasság, betűméret, nyomva tartás ideje, pöccintés hossza"><h3>Kisegítő lehetőségek</h3><p>Magasabb billentyűzet, nagyobb betűk, hosszabb nyomva tartás és pöccintés, lassabb vagy remegő kézhez is.</p><span class="tag">Ingyenes</span></div>
   </div>
 </section>
 
 <section>
   <h2 style="margin-bottom:24px">Így néz ki</h2>
-  <div class="strip" tabindex="0" role="region" aria-label="Képernyőképek, oldalra görgethető">
+  <div class="strip flow" tabindex="0" role="region" aria-label="Képernyőképek, oldalra húzható">
     <img src="shot-1.jpg" width="460" height="999" loading="lazy" alt="Ékezetjavítás: a holnap talalkozunk szövegből holnap találkozunk lesz">
     <img src="shot-2.jpg" width="460" height="999" loading="lazy" alt="Hagyományos kiosztás, az o gombról pöccintéssel ö, ó és ő">
     <img src="shot-3.jpg" width="460" height="999" loading="lazy" alt="Fekvő iPhone-on és iPaden minden ékezetes betű saját gombon">
     <img src="shot-4.jpg" width="460" height="999" loading="lazy" alt="AI szövegjavítás az Enter felpöccintésével">
     <img src="shot-5.jpg" width="460" height="999" loading="lazy" alt="Swipe: a film szó egyetlen húzással">
     <img src="shot-6.jpg" width="460" height="999" loading="lazy" alt="Kisegítő lehetőségek: magasabb gombok és nagyobb betűk">
+    <img src="shot-7.jpg" width="460" height="999" loading="lazy" alt="Fordító, számológép és gyorsadatok a billentyűzetben">
+    <img src="shot-8.jpg" width="460" height="999" loading="lazy" alt="Színes stílusok a billentyűzeten">
+    <img src="shot-9.jpg" width="460" height="999" loading="lazy" alt="Matricák, kaomojik és szimbólumok">
+    <img src="shot-10.jpg" width="460" height="999" loading="lazy" alt="Saját szavak és rövidítések">
   </div>
 </section>
 
 <section id="velemenyek">
   <h2>Mit mondanak róla?</h2>
   <p class="lead">Válogatás a magyar App Store értékeléseiből. Az átlag 4,6 csillag 13 értékelésből (2026. december).</p>
-  <div class="reviews" tabindex="0" role="region" aria-label="Vélemények, oldalra húzható">
+  <div class="reviews flow" tabindex="0" role="region" aria-label="Vélemények, oldalra húzható">
     <blockquote><p class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</p><h3>Ajánlom!</h3><p>Leírásnak teljesen megfelel! Elsőre talán picit szokni kellett de nagyon bejön! Nagy pacsi a készítőnek!</p></blockquote>
     <blockquote><p class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</p><p>[…] Ez az első magyar billentyűzet, amit meg is tartok, tetszik. Igazán jó fejlesztés, köszönöm.</p></blockquote>
     <blockquote><p class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</p><h3>Ajánlom</h3><p>Egyre jobb, folyamatos fejlesztés. Egész jól használható Duo-n is. […]</p></blockquote>
@@ -388,24 +438,29 @@
     <blockquote><p class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</p><h3>Már majdnem tökéletes</h3><p>Baromira jó az elképzelés és tetszik a billentyűzet. […]</p></blockquote>
     <blockquote><p class="stars" role="img" aria-label="5 csillag az 5-ből">★★★★★</p><h3>Csak ajánlani tudom</h3><p>Nagyon tetszik az alkalmazás! […]</p></blockquote>
   </div>
-  <div class="arrows"><button type="button" data-step="-1" aria-label="Előző vélemény">←</button><button type="button" data-step="1" aria-label="Következő vélemény">→</button><a href="https://apps.apple.com/hu/app/id6808883040?see-all=reviews">Az összes értékelés az App Store-ban</a></div>
+  <p class="more"><a href="https://apps.apple.com/hu/app/id6808883040?see-all=reviews">Az összes értékelés az App Store-ban</a></p>
 </section>
 
 <section id="arak">
   <h2>Mi ingyenes, és mi prémium?</h2>
   <div class="plans">
     <div><h3>Ingyenes</h3><p class="price">Időkorlát és reklám nélkül</p>
-      <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul></div>
-    <div><h3>Prémium</h3><p class="price">Havi 999 Ft, évi 7990 Ft, vagy egyszer 19&nbsp;990&nbsp;Ft örökre</p>
-      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Kiterjesztett kiosztás, külön ö és ü gombbal</li></ul></div>
+      <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul>
+      <dl class="costs"><div><dt>Örökre</dt><dd>0&nbsp;Ft</dd></div></dl></div>
+    <div><h3>Prémium</h3><p class="price">Minden, ami az ingyenesben van, és ezek:</p>
+      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Kiterjesztett kiosztás, külön ö és ü gombbal</li></ul>
+      <dl class="costs"><div><dt>Havi</dt><dd>999&nbsp;Ft</dd></div><div><dt>Éves</dt><dd>7990&nbsp;Ft</dd><dd class="per">kb. 666&nbsp;Ft havonta</dd></div><div><dt>Egyszer, örökre</dt><dd>19&nbsp;990&nbsp;Ft</dd></div></dl></div>
   </div>
   <p class="lead" style="margin-bottom:0">Az árak a magyar App Store árai (2026. december). Vásárlás előtt mindig az App Store mutatja a pontos összeget.</p>
 </section>
 
-<section>
+<section class="privacy">
+  <svg class="shield" viewBox="0 0 96 112" aria-hidden="true"><path class="s" d="M48 4 88 18v34c0 27-16 46-40 56C24 98 8 79 8 52V18Z"/><path class="l" d="M36 52v-9a12 12 0 0 1 24 0v9"/><rect class="b" x="29" y="51" width="38" height="29" rx="7"/><circle class="k" cx="48" cy="65" r="4.5"/></svg>
+  <div>
   <h2>Mi történik azzal, amit írsz?</h2>
   <p class="lead" style="margin-bottom:14px">A szöveged nem hagyja el a telefonodat. A billentyűzet egyáltalán nem csatlakozik az internethez: a javítás, az ajánlás, az AI és a fordító is a készüléken fut.</p>
   <p class="lead" style="margin:0">Két dolgot küldhet el maga az app. A használati statisztika (például hány napon használtad) alapból be van kapcsolva, név és szöveg nélkül, és bármikor kikapcsolható. A szótári szavak statisztikáját csak akkor küldi, ha külön engedélyezed. A részletek az <a href="privacy/">adatvédelmi tájékoztatóban</a> vannak (angolul).</p>
+  </div>
 </section>
 
 <section id="gyik">
@@ -452,23 +507,45 @@
   <nav><a href="https://apps.apple.com/hu/app/id6808883040">App Store</a><a href="https://magyarbillentyuzet.hu/magyar-billentyuzet-iphone/">Összehasonlítás</a><a href="support/">Segítség</a><a href="privacy/">Adatvédelem</a><a href="terms/">Feltételek</a></nav>
 </div></footer>
 <script>
-  // The reviews step on by themselves until the reader takes over.
-  (function () {
-    var row = document.querySelector('.reviews'), timer;
-    function step(by) {
-      var width = row.children[1].offsetLeft - row.children[0].offsetLeft;
-      var end = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      var left = by > 0 && end ? 0 : row.scrollLeft + by * width;
-      row.scrollTo({ left: left, behavior: still ? 'auto' : 'smooth' });
-    }
-    function stop() { clearInterval(timer); }
-    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!still) timer = setInterval(function () { if (!row.matches(':hover')) step(1); }, 4500);
-    ['pointerdown', 'touchstart', 'wheel', 'focus'].forEach(function (name) { row.addEventListener(name, stop, { passive: true }); });
-    document.querySelectorAll('.arrows button').forEach(function (b) {
-      b.addEventListener('click', function () { stop(); step(+b.dataset.step); });
+  // The endless rows: they drift slowly, stop under the pointer, and can always be dragged.
+  document.querySelectorAll('.flow').forEach(function (row) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var items = [].slice.call(row.children), at = 0, last = 0, held = false, seen = false, resume = 0, frame = 0;
+    items.forEach(function (item) {
+      var copy = item.cloneNode(true);
+      copy.setAttribute('aria-hidden', 'true');
+      if (copy.alt) copy.alt = '';
+      row.appendChild(copy);
     });
-  })();
+    function lap() { return row.children[items.length].offsetLeft - items[0].offsetLeft; }
+    function big() { return row.querySelector('.big'); }
+    function tick(now) {
+      frame = seen ? requestAnimationFrame(tick) : 0;
+      var passed = Math.min(now - last, 100); last = now;
+      if (held || big() || now < resume) { at = row.scrollLeft; return; }
+      if (Math.abs(row.scrollLeft - at) > 2) at = row.scrollLeft;
+      at += passed * 0.03;
+      if (at >= lap()) at -= lap();
+      row.scrollLeft = at;
+    }
+    new IntersectionObserver(function (entries) {
+      seen = entries[entries.length - 1].isIntersecting;
+      if (seen && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    }).observe(row);
+    function wait() { resume = performance.now() + 2500; }
+    row.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') held = true; });
+    row.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') held = false; });
+    row.addEventListener('focus', function () { if (row.matches(':focus-visible')) held = true; });
+    row.addEventListener('blur', function () { held = false; });
+    row.addEventListener('touchstart', function () { held = true; }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (name) { row.addEventListener(name, function () { held = false; wait(); }, { passive: true }); });
+    row.addEventListener('wheel', wait, { passive: true });
+    document.addEventListener('click', function (e) {
+      var item = e.target.closest('.flow > *'), old = big();
+      if (old) old.classList.remove('big');
+      if (item && item.parentNode === row && item !== old) item.classList.add('big');
+    });
+  });
   // Plays by itself only for readers who have not asked for less motion.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('video').play().catch(function () {});
 </script>

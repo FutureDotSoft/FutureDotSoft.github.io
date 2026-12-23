@@ -1,0 +1,38 @@
+/* The articles, Help, Privacy and Terms, in the landing page's colours. */
+:root { --bg:#fbf4e4; --card:#fffdf8; --fg:#0a2f43; --muted:#4d6672; --line:#e3d8bf; --accent:#b81f34;
+        --navy:#032c42; --cream:#fbf1dd; --yellow:#ffc83d; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg:#061c29; --card:#0b2a3b; --fg:#f2ead9; --muted:#a9bcc6; --line:#1d4356; --accent:#ffc83d; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg);
+       font:18px/1.65 -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width:720px; margin:0 auto; padding:0 20px; }
+a { color:var(--accent); }
+a:focus-visible, .table:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; border-radius:6px; }
+h1, h2 { line-height:1.15; letter-spacing:-.02em; text-wrap:balance; }
+h1 { font-size:clamp(32px, 6vw, 46px); margin:44px 0 12px; }
+h2 { font-size:clamp(23px, 4vw, 28px); margin:44px 0 10px; }
+p { margin:0 0 16px; }
+.date { color:var(--muted); font-size:15px; }
+ol, ul { padding-left:24px; margin:0 0 16px; } li { margin-bottom:8px; }
+.table { overflow-x:auto; margin:20px 0; }
+table { border-collapse:collapse; width:100%; font-size:16px; line-height:1.45; }
+th, td { text-align:left; vertical-align:top; padding:11px 14px 11px 0; border-bottom:1px solid var(--line); }
+.note { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px 20px; margin:24px 0; }
+.note p:last-child { margin:0; }
+figure { margin:24px 0; } figure img { display:block; width:min(100%, 260px); height:auto; border-radius:20px; margin:0 auto; }
+figcaption { color:var(--muted); font-size:15px; text-align:center; margin-top:10px; }
+footer { margin-top:56px; padding:24px 0 34px; border-top:1px solid var(--line); font-size:15px; color:var(--muted); }
+footer nav { display:flex; gap:18px; flex-wrap:wrap; }
+.nb { white-space:nowrap; }
+a.get { display:inline-block; background:var(--yellow); color:#0a2f43; font-weight:700; text-decoration:none;
+        padding:14px 24px; border-radius:14px; margin:6px 0; }
+.versus th:last-child, .versus td:last-child { background:var(--card); padding-left:14px; }
+@media (max-width:480px) { .versus { font-size:15px; } .versus th, .versus td { padding-right:9px; } }
+/* Help, Privacy and Terms. */
+.doc h2 { margin-top:32px; padding-top:28px; border-top:1px solid var(--line); }
+.doc p, .doc li { overflow-wrap:anywhere; }
+button.reveal { font:inherit; font-size:16px; font-weight:650; color:var(--accent); background:none; border:1.5px solid var(--accent);
+                border-radius:12px; padding:9px 16px; cursor:pointer; }
+button.reveal:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
