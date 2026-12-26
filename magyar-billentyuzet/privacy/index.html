@@ -63,14 +63,14 @@
 </script>
 <main class="wrap doc">
 <h1>Privacy Policy for Magyar Billentyűzet</h1>
-<p class="date">Effective date: December 24, 2026</p>
+<p class="date">Effective date: December 26, 2026</p>
 <p>This Privacy Policy explains how Magyar Billentyűzet (the "App"), provided by Future Dot Soft (the "Provider," "we," "us," or "our"), processes information when you use the App and its two custom keyboard extensions: the Hungarian keyboard and the Finnish keyboard. On devices set to Finnish, the App is named Suomi-näppäimistö.</p>
 <p>The App's interface is available in Hungarian and in Finnish. Where this policy names a control of the App, it gives the Hungarian name first and the Finnish name in brackets.</p>
 <h2>1. Privacy by Design</h2>
 <p>A keyboard may have access to sensitive information. Magyar Billentyűzet is designed so that raw typed text, sentences, message contents, passwords, and complete text context are not transmitted to the Provider.</p>
 <p>The keyboard extensions themselves do not make network requests. When information is transmitted, the containing App performs the transmission.</p>
 <p>The App has no user accounts and no sign-in. We do not ask for your name or contact details, except for an optional email address in the feedback form described in Section 8, which you provide only if you want a reply.</p>
-<p>Magyar Billentyűzet does not use data for advertising, does not sell personal data, does not use the IDFA, and does not track users across apps or websites owned by other companies.</p>
+<p>Magyar Billentyűzet shows no third-party advertising, does not sell personal data, does not use the IDFA, and does not track users across apps or websites owned by other companies.</p>
 <h2>2. Information Processed Only on Your Device</h2>
 <p>The following information may be processed or stored locally:</p>
 <ul>
@@ -159,7 +159,7 @@
 <p>Where European data-protection law applies, this processing is based on our legitimate interest in measuring and improving how the App and its setup work (Section 10), not on consent. You can object to it at any time by turning the switch off.</p>
 <h2>7. Purchases and Early-User Benefits</h2>
 <p>The App does not offer or require an account.</p>
-<p>To decide which features are available to you, the App reads information that Apple provides on your device: the date and App version of your original download from the App Store, and any active in-app purchases or subscriptions. This information is signed by Apple, is tied to your Apple Account, and is available on your devices signed in with that Apple Account. The App processes it on your device. The only part of it that is sent to us is the summary listed in Section 6 (which plan is active, whether it is a trial, whether it renews, and whether the early-user benefit applies), and only while the usage and setup statistics are on.</p>
+<p>To decide which features are available to you, the App reads information that Apple provides on your device: the date and App version of your original download from the App Store, and any active in-app purchases or subscriptions. This information is signed by Apple, is tied to your Apple Account, and is available on your devices signed in with that Apple Account. The App processes it on your device. The only parts of it that are sent to us are the summary listed in Section 6 (which plan is active, whether it is a trial, whether it renews, and whether the early-user benefit applies), while the usage and setup statistics are on, and the plan status listed in Section 8a, while notifications about offers are on.</p>
 <p>The App downloads the current list of features and prices from our server. This request contains no information about you, your device, or your purchases.</p>
 <p>Apple processes purchases, subscriptions, and your Apple Account under Apple's own privacy policy.</p>
 <h2>8. Feedback You Send</h2>
@@ -175,6 +175,17 @@
 <p>Messages are transmitted over an encrypted HTTPS connection with the same Apple App Attest device-integrity check described in Section 5, using a separate key. Our server stores a hash of that key only to limit the number of messages per device per day, in a record that is not connected to the messages. If a device cannot produce the proof, the App offers to open your email app instead; an email you send that way is processed by your email provider and ours.</p>
 <p>Please do not include passwords or other sensitive information in a message.</p>
 <p>Messages are deleted automatically 365 days after they are received. You can ask us to delete a message earlier using the contact address in Section 16.</p>
+<h2>8a. Notifications About Offers (off by default)</h2>
+<p>The App can notify you when its premium plan is offered at a discount. This is off until you switch it on, during setup, on a card or a news page in the App, or with the "Akciók" ("Tarjoukset", Offers) switch, and iOS must also allow the App to send notifications.</p>
+<p>While it is on, our server stores:</p>
+<ul>
+<li>the push token that Apple issues for the App on your device, which is the address the notification is sent to, and whether it belongs to Apple's test or production service</li>
+<li>the language of the App's interface</li>
+<li>your plan status in one word: never subscribed, in a free trial, subscribed, subscription ended, or lifetime purchase -- so that you are only told about offers meant for you</li>
+</ul>
+<p>It contains no installation identifier, analytics identifier, name, or Apple Account, and it is not linked in our systems to the statistics described in Sections 3 to 6. It is transmitted from the containing App with the App Attest check described in Section 5, using a separate key. The keyboard extensions take no part in it.</p>
+<p>Notifications are delivered by Apple's Push Notification service. A device's record is deleted when you switch the notifications off, when you use "Felhasználó törlése" ("Poista käyttäjä", Delete user), when Apple reports that the App is no longer on the device, or after 365 days without the App being opened. If your device has no network connection when you switch them off, the App repeats the deletion request the next time it is opened. If you withdraw the permission in the iOS Settings, notifications stop immediately and the record is deleted when the App is next opened.</p>
+<p>The App also downloads the list of current offers from our server and shows them on its main screen. This request contains no information about you, your device, or your purchases; which offer applies to you is decided on your device.</p>
 <h2>9. Service Providers</h2>
 <p>We use Supabase to provide database and backend infrastructure. Supabase and its infrastructure subprocessors may process information solely to provide, secure, maintain, and support these services.</p>
 <p>Network providers may automatically process information such as IP addresses and request metadata for routing, fraud prevention, abuse prevention, and security logging. We do not use this information for advertising or cross-app tracking.</p>
@@ -182,7 +193,7 @@
 <h2>10. Purposes and Legal Bases</h2>
 <p>Where European data-protection law applies, we process information on the following bases:</p>
 <ul>
-<li>Consent: optional analytics and keyboard-improvement uploads</li>
+<li>Consent: optional analytics and keyboard-improvement uploads, and notifications about offers (Section 8a)</li>
 <li>Performance of a contract or your request: providing keyboard functions, determining available features, App Store purchase handling, and receiving and answering feedback you send (Section 8)</li>
 <li>Legitimate interests: measuring installations, setup completion, and feature usage as described in Section 6; securing the App and backend; preventing abuse; and maintaining service reliability, where those interests do not override your rights</li>
 <li>Legal obligations: where processing or retention is required by applicable law</li>
@@ -199,6 +210,7 @@
 <li>device integrity keys: 45 days after their last use; integrity challenges: 5 minutes</li>
 <li>usage and setup statistics (Section 6): 400 days after the installation was last seen; per-day totals: 400 days; an installation marked deleted through "Felhasználó törlése": 30 days</li>
 <li>feedback messages (Section 8): 365 days; per-device daily message counters: 2 days</li>
+<li>push registrations for offers (Section 8a): when switched off, or 365 days after the App was last opened</li>
 </ul>
 <p>Before the dictionary-coded rows are deleted, rows that met the reporting threshold described above are converted into monthly totals that contain no analytics identifier and no timestamp beyond the month. Those totals are not personal data and may be kept for long-term product measurement. Rows that did not meet the threshold are deleted without being counted.</p>
 <p>Turning off the usage statistics switch stops further usage and setup reporting from the device. Turning off analytics:</p>
