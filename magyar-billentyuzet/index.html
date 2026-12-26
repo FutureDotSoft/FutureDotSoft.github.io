@@ -31,7 +31,7 @@
   "applicationCategory": "UtilitiesApplication",
   "datePublished": "2026-09-17",
   "isAccessibleForFree": true,
-  "featureList": ["Ékezetes betűk pöccintéssel", "Automatikus ékezetjavítás", "Magyar szóajánlás", "Magyar swipe (béta)", "AI szövegjavítás a telefonon (Prémium)", "Magyar–angol fordító internet nélkül (Prémium)", "QWERTZ és QWERTY kiosztás"],
+  "featureList": ["Ékezetes betűk pöccintéssel", "Automatikus ékezetjavítás", "Magyar szóajánlás", "Magyar swipe (béta)", "AI szövegjavítás a telefonon (Prémium)", "Magyar–angol fordító internet nélkül (Prémium)", "Emoji és dátum az ajánlósávon", "iCloud-mentés a megtanult szavaknak", "Kétnyelvű írás: magyar és angol egy billentyűzeten (Prémium)", "QWERTZ és QWERTY kiosztás"],
   "screenshot": ["https://magyarbillentyuzet.hu/shot-1.jpg", "https://magyarbillentyuzet.hu/shot-2.jpg", "https://magyarbillentyuzet.hu/shot-5.jpg"],
   "inLanguage": "hu",
   "author": { "@type": "Organization", "name": "Future Dot Soft" },
@@ -113,7 +113,7 @@
    "name": "Működik internet nélkül?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Igen. A gépeléshez, az ajánláshoz, a javításhoz és a fordításhoz nem kell internet. Az AI szövegjavítás modelljét egyszer le kell tölteni (kb. 230 MB), utána az is internet nélkül fut."
+    "text": "Igen. A gépeléshez, az ajánláshoz és a javításhoz nem kell internet. A fordítót (kb. 50 MB) és az AI szövegjavítás modelljét (kb. 230 MB) egyszer le kell tölteni, utána azok is internet nélkül futnak."
    }
   },
   {
@@ -122,6 +122,14 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat, viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Elvesznek a megtanult szavaim, ha telefont cserélek?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A 2.2-es verziótól nem: az app a saját, privát iCloudodba menti a megtanult és a hozzáadott szavaidat, és az új telefonon visszatölti őket. Mi nem látjuk a mentést, és bármikor kikapcsolhatod vagy törölheted. A gyorsadatok nincsenek benne."
    }
   },
   {
@@ -177,7 +185,7 @@
    "name": "Milyen nyelveken lehet vele írni?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Magyarul, és a 2.1-es verzió óta egy külön billentyűzettel finnül is. Más nyelvhez a földgömb gombbal váltasz a gyári billentyűzetre."
+    "text": "Magyarul, és a 2.1-es verzió óta egy külön billentyűzettel finnül is. A 2.2-es verziótól a magyar mellé az angolt is bekapcsolhatod, és ugyanazon a billentyűzeten írhatsz mindkét nyelven (Prémium). Más nyelvhez a földgömb gombbal váltasz a gyári billentyűzetre."
    }
   },
   {
@@ -257,6 +265,7 @@
   .facts > div { display:flex; flex-direction:column; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; padding-bottom:20px; }
   .facts img { display:block; width:100%; height:auto; margin-bottom:18px; }
   .facts h3, .facts p { padding:0 20px; } .facts p { color:var(--muted); margin:0 0 14px; }
+  .facts.text > div { padding-top:20px; }
   .tag { margin:auto 20px 0; font-size:14px; font-weight:650; line-height:1; padding:7px 11px; border-radius:99px; border:1px solid var(--line); }
   .tag.pro { background:var(--yellow); border-color:var(--yellow); color:#0a2f43; }
   .fix { color:var(--fg); font-weight:600; }
@@ -462,8 +471,21 @@
     <div><img src="card-2.jpg" width="660" height="440" loading="lazy" alt="Az ajánlósáv a köszönöm szó után: hogy, szépen, válaszát"><h3>Magyar szóajánlás</h3><p>Magyar szótárból ajánl, ragozott alakokat is, és megtanulja, nálad melyik szó után mi jön. Amit megtanul, azt csak te látod.</p><span class="tag">Ingyenes</span></div>
     <div><img src="card-3.jpg" width="660" height="440" loading="lazy" alt="A ha nem megy a helyesiras majd az ai segit mondat kijavítva"><h3>AI szövegjavítás a telefonon</h3><p>Pöccintsd fel az Entert, és egy magyar modell kijavítja a mondatot. Egyszer kell letölteni, utána internet nélkül működik.</p><span class="tag pro">Prémium</span></div>
     <div><img src="card-4.jpg" width="660" height="440" loading="lazy" alt="A film szó egyetlen húzással a billentyűzeten"><h3>Swipe</h3><p>Húzd végig az ujjad a betűkön, és kész a szó. Magyarul, ékezetekkel. </p><span class="tag">Ingyenes, béta</span></div>
-    <div><img src="card-5.jpg" width="660" height="440" loading="lazy" alt="Fordító és számológép a billentyűzetben"><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, internet nélkül, és számológép, közvetlenül a billentyűzetben.</p><span class="tag pro">Prémium</span></div>
+    <div><img src="card-5.jpg" width="660" height="440" loading="lazy" alt="Fordító és számológép a billentyűzetben"><h3>Fordító és számológép</h3><p>Magyar–angol fordító mindkét irányban, és számológép, közvetlenül a billentyűzetben. A fordítót egyszer kell letölteni, utána internet nélkül működik.</p><span class="tag pro">Prémium</span></div>
     <div><img src="card-6.jpg" width="660" height="440" loading="lazy" alt="Beállítások: magasság, betűméret, nyomva tartás ideje, pöccintés hossza"><h3>Kisegítő lehetőségek</h3><p>Magasabb billentyűzet, nagyobb betűk, hosszabb nyomva tartás és pöccintés, lassabb vagy remegő kézhez is.</p><span class="tag">Ingyenes</span></div>
+  </div>
+</section>
+
+<section id="ujdonsagok">
+  <h2>Újdonságok a 2.2-ben</h2>
+  <p class="lead" style="margin-bottom:0">Hamarosan érkezik az App Store-ba. A korábbi verziók újdonságai a <a href="https://magyarbillentyuzet.hu/verziotortenet/">verziótörténetben</a> vannak.</p>
+  <div class="facts text" tabindex="0" role="region" aria-label="Újdonságok, telefonon oldalra húzható">
+    <div><h3>Emoji a szóhoz</h3><p>Írd le, hogy <strong>pizza</strong>, és a sáv szélén ott a 🍕. Koppintva a szó mögé kerül, hosszan nyomva a helyére.</p><span class="tag">Ingyenes</span></div>
+    <div><h3>Dátum a sávon</h3><p>Írd be, hogy <strong>két hét múlva</strong>, és a sáv megmondja, melyik nap lesz. Egy koppintással be is írja.</p><span class="tag">Ingyenes</span></div>
+    <div><h3>iCloud-mentés</h3><p>Új telefonon is visszajönnek a megtanult és a hozzáadott szavaid, a saját iCloudodból.</p><span class="tag">Ingyenes</span></div>
+    <div><h3>Kétnyelvű írás</h3><p>Magyar és angol egy billentyűzeten, váltás nélkül. Mondatonként felismeri a nyelvet, és swipe-pal is működik.</p><span class="tag pro">Prémium</span></div>
+    <div><h3>Kétjegyű betűk</h3><p>A mássalhangzót felfelé pöccintve: <strong>s → sz, g → gy, n → ny</strong>. A Testreszabásban kapcsolod be.</p><span class="tag pro">Prémium</span></div>
+    <div><h3>Új stílusok</h3><p>Hét új szín, külön szín a betűknek, a szóköznek és a számsornak, és négy betűtípus.</p><span class="tag pro">Prémium</span></div>
   </div>
 </section>
 
@@ -519,10 +541,10 @@
   <h2>Mi ingyenes, és mi prémium?</h2>
   <div class="plans">
     <div><h3>Ingyenes</h3><p class="price">Időkorlát és reklám nélkül</p>
-      <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul>
+      <ul><li>Ékezet pöccintéssel</li><li>Ékezetjavítás és teljes autokorrekció</li><li>Magyar szóajánlás és tanulás</li><li>Swipe (béta)</li><li>Emoji és dátum az ajánlósávon</li><li>iCloud-mentés a szavaidnak</li><li>Matricák, emojik, kaomojik</li><li>Kisegítő lehetőségek</li></ul>
       <dl class="costs"><div><dt>Örökre</dt><dd>0&nbsp;Ft</dd></div></dl></div>
     <div><h3>Prémium</h3><p class="price">Minden, ami az ingyenesben van, és ezek:</p>
-      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Saját szavak és rövidítések</li><li>Színes stílusok, számsor, átrendezhető gombok</li><li>Bővített kiosztás, külön ö és ü gombbal</li></ul>
+      <ul><li>AI szövegjavítás</li><li>Magyar–angol fordító és számológép</li><li>Gyorsadatok: név, cím, telefonszám egy koppintással</li><li>Kétnyelvű írás: magyar és angol egy billentyűzeten</li><li>Saját szavak és rövidítések</li><li>Kétjegyű betűk egy mozdulattal: sz, gy, ny</li><li>Színes stílusok, betűtípusok, számsor, átrendezhető gombok</li><li>Bővített kiosztás, külön ö és ü gombbal</li></ul>
       <dl class="costs"><div><dt>Havi</dt><dd>999&nbsp;Ft</dd></div><div><dt>Éves</dt><dd>7990&nbsp;Ft</dd><dd class="per">kb. 666&nbsp;Ft havonta</dd></div><div><dt>Egyszer, örökre</dt><dd>19&nbsp;990&nbsp;Ft</dd></div></dl></div>
   </div>
   <p class="lead" style="margin-bottom:0">Az árak a magyar App Store árai (2026. december). Vásárlás előtt mindig az App Store mutatja a pontos összeget.</p>
@@ -533,7 +555,7 @@
   <div>
   <h2>A billentyűzet nem csatlakozik az internethez</h2>
   <p class="lead" style="margin-bottom:14px">Egyáltalán nem, a Teljes hozzáféréssel sem. A szöveged nem hagyja el a telefonodat: a javítás, az ajánlás, az AI és a fordító is a készüléken fut.</p>
-  <p class="lead" style="margin:0">Két dolgot küldhet el maga az app. A használati statisztika (például hány napon használtad) alapból be van kapcsolva, név és szöveg nélkül, és bármikor kikapcsolható. A szótári szavak statisztikáját csak akkor küldi, ha külön engedélyezed. A részletek az <a href="privacy/">adatvédelmi tájékoztatóban</a> vannak (angolul).</p>
+  <p class="lead" style="margin:0">Kétféle statisztikát küldhet nekünk maga az app. A használati statisztika (például hány napon használtad) alapból be van kapcsolva, név és szöveg nélkül, és bármikor kikapcsolható. A szótári szavak statisztikáját csak akkor küldi, ha külön engedélyezed. A megtanult szavaidról a saját, privát iCloudodba készül mentés: mi nem látjuk, és kikapcsolhatod. A részletek az <a href="privacy/">adatvédelmi tájékoztatóban</a> vannak (angolul).</p>
   </div>
 </section>
 
@@ -548,7 +570,7 @@
     <li><strong>Néhány funkcióhoz Teljes hozzáférés kell:</strong> a gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat. Gépelni, ékezetet írni és javíttatni nélküle is lehet.</li>
     <li><strong>A swipe még béta.</strong> Előfordul, hogy nem azt a szót találja el, amire gondoltál.</li>
     <li><strong>A javítás néha téved.</strong> Ilyenkor a törlés gombbal azonnal visszavonod.</li>
-    <li><strong>Az AI szövegjavítás modelljét egyszer le kell tölteni,</strong> kb. 230 MB. Utána internet nélkül működik.</li>
+    <li><strong>Az AI szövegjavítás modelljét és a fordítót egyszer le kell tölteni,</strong> kb. 230 és 50 MB. Utána internet nélkül működnek.</li>
   </ul>
 </section>
 
@@ -591,15 +613,16 @@
   <details><summary>Van magyar swipe iPhone-ra?</summary><p>A Magyar Billentyűzetben van: végighúzod az ujjad a betűkön, és megjelenik a szó, ékezetekkel együtt. Még béta, és ingyenes. Az Apple listáján a gyári billentyűzet csúsztatva gépelése magyarul nem szerepel.</p></details>
   <details><summary>Lehet külön gombja az ékezetes betűknek?</summary><p>Fekvő iPhone-on és iPaden minden ékezetes betűnek saját gombja van. Álló iPhone-on pöccintesz, vagy a prémium bővített kiosztáson az ö és az ü külön gombot kap.</p></details>
   <details><summary>Elrontja a helyes szavakat az ékezetjavítás?</summary><p>A „Csak ékezetek javítása” szinten azt a szót, ami ékezet nélkül is helyes, nem írja át, csak felajánlja a másik alakot. A „Teljes korrekció” többet javít, és ritkán tévedhet. Bármelyik javítást visszavonhatod a törlés gombbal.</p></details>
-  <details><summary>Működik internet nélkül?</summary><p>Igen. A gépeléshez, az ajánláshoz, a javításhoz és a fordításhoz nem kell internet. Az AI szövegjavítás modelljét egyszer le kell tölteni (kb. 230 MB), utána az is internet nélkül fut.</p></details>
+  <details><summary>Működik internet nélkül?</summary><p>Igen. A gépeléshez, az ajánláshoz és a javításhoz nem kell internet. A fordítót (kb. 50 MB) és az AI szövegjavítás modelljét (kb. 230 MB) egyszer le kell tölteni, utána azok is internet nélkül futnak.</p></details>
   <details><summary>Kötelező engedélyezni a Teljes hozzáférést?</summary><p>Nem. Nélküle is gépelhetsz, írhatsz ékezetet és javíttathatsz. A gyorsadatokhoz, a rezgéshez, a matricákhoz, a havi statisztikához, és ahhoz, hogy megjegyezze a szavaidat, viszont kell. A billentyűzet a Teljes hozzáféréssel sem csatlakozik az internethez.</p></details>
+  <details><summary>Elvesznek a megtanult szavaim, ha telefont cserélek?</summary><p>A 2.2-es verziótól nem: az app a saját, privát iCloudodba menti a megtanult és a hozzáadott szavaidat, és az új telefonon visszatölti őket. Mi nem látjuk a mentést, és bármikor kikapcsolhatod vagy törölheted. A gyorsadatok nincsenek benne.</p></details>
   <details><summary>Milyen készüléken fut?</summary><p>iPhone-on és iPaden, iOS 26, illetve iPadOS 26 vagy újabb rendszerrel: az iPhone 11-től és a 2. generációs iPhone SE-től felfelé. Androidra nincs. A teljes lista: <a href="#eszkozok">Támogatott eszközök</a>.</p></details>
   <details><summary>Hogyan kapcsolom be?</summary><p>Beállítások → Általános → Billentyűzet → Billentyűzetek → Új billentyűzet hozzáadása → Magyar Billentyűzet. Utána gépelés közben a földgömb gombbal váltasz rá. Bővebben a <a href="support/">Segítség oldalon</a>.</p></details>
   <details><summary>Kötelező előfizetni?</summary><p>Nem. A gépeléshez minden ingyenes. A Prémium az AI szövegjavítást, a fordítót, a számológépet és a testreszabást adja hozzá, havi vagy éves előfizetéssel, vagy egyszeri vásárlással.</p></details>
   <details><summary>Látja a billentyűzet a jelszavaimat?</summary><p>A jelszómezőknél az iPhone magától a gyári billentyűzetre vált. Amit máshol írsz, azt a billentyűzet a telefonodon dolgozza fel, és nem küldi el.</p></details>
   <details><summary>Miért nem jelenik meg néhány appban?</summary><p>Jelszómezőben az iPhone mindig a gyári billentyűzetet mutatja, és egyes appok, például banki appok, minden külső billentyűzetet letilthatnak. Ezen mi nem tudunk változtatni. A többi korlát: <a href="#korlatok">Amit jó előre tudni</a>.</p></details>
   <details><summary>Miért figyelmeztet az iPhone a Teljes hozzáférésnél?</summary><p>Ezt a figyelmeztetést az iPhone minden külső billentyűzetnél megmutatja. A miénk a Teljes hozzáféréssel sem csatlakozik az internethez, és nélküle is használhatod.</p></details>
-  <details><summary>Milyen nyelveken lehet vele írni?</summary><p>Magyarul, és a 2.1-es verzió óta egy külön billentyűzettel finnül is. Más nyelvhez a földgömb gombbal váltasz a gyári billentyűzetre.</p></details>
+  <details><summary>Milyen nyelveken lehet vele írni?</summary><p>Magyarul, és a 2.1-es verzió óta egy külön billentyűzettel finnül is. A 2.2-es verziótól a magyar mellé az angolt is bekapcsolhatod, és ugyanazon a billentyűzeten írhatsz mindkét nyelven (Prémium). Más nyelvhez a földgömb gombbal váltasz a gyári billentyűzetre.</p></details>
   <details><summary>Ki készíti?</summary><p>A Future Dot Soft, egy magyar fejlesztő. Az appból is írhatsz neki: Támogatás → Visszajelzés küldése.</p></details>
 </section>
 
