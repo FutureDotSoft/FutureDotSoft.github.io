@@ -63,7 +63,7 @@
 </script>
 <main class="wrap doc">
 <h1>Privacy Policy for Magyar Billentyűzet</h1>
-<p class="date">Effective date: December 26, 2026</p>
+<p class="date">Effective date: December 31, 2026</p>
 <p>This Privacy Policy explains how Magyar Billentyűzet (the "App"), provided by Future Dot Soft (the "Provider," "we," "us," or "our"), processes information when you use the App and its two custom keyboard extensions: the Hungarian keyboard and the Finnish keyboard. On devices set to Finnish, the App is named Suomi-näppäimistö.</p>
 <p>The App's interface is available in Hungarian and in Finnish. Where this policy names a control of the App, it gives the Hungarian name first and the Finnish name in brackets.</p>
 <h2>1. Privacy by Design</h2>
@@ -79,15 +79,20 @@
 <li>keyboard preferences and settings</li>
 <li>aggregate local counters for insertions, deletions, corrections, and accepted suggestions</li>
 <li>QuickFill information you choose to save, such as your name, email address, phone number, address, or a custom value</li>
+<li>if you switch the clipboard history on, the most recent texts you copied (described below)</li>
 </ul>
 <p>QuickFill information remains on your device. The personal language model is not included in telemetry uploads and is never sent to us; the only copy that leaves your device is the backup in your own iCloud, described next.</p>
 <p>iCloud backup ("iCloud-mentés", "iCloud-varmuuskopio"), from version 2.2 of the App: so that a new phone or a reinstallation does not start from nothing, the App keeps a copy of the personal language models of both keyboards (learned words and word pairs, words, phrases and shortcuts you added, and words you asked the keyboard not to suggest or not to correct) in the private iCloud database of your own Apple Account. The copy also records whether it came from an iPhone or an iPad, when it was saved, and a random identifier of the installation. The words are stored in an encrypted field. We have no access to this database. Apple provides iCloud to you under its own terms and privacy policy. QuickFill information, settings, and statistics are not part of the backup.</p>
 <p>The backup is on by default. The App tells you about it on its main screen before the first backup is made, and you can switch it off at any time on the "iCloud-mentés" page. If the App is newly installed and finds a backup in your iCloud, it restores the words automatically. The "Mentés törlése az iCloudból" ("Poista varmuuskopio iCloudista") control deletes the backups of all your devices and switches the backup off on this device. Erasing the learned words, or using "Felhasználó törlése", also deletes the backups; if there is no connection at that moment, the App deletes them the next time it can.</p>
-<p>The learned and manually added words and phrases, their shortcuts, and the words you asked the keyboard not to suggest, can be viewed, edited and deleted one by one on the "Saját szavak" ("Omat sanat") page of the App, and deleted together using the "Megtanult szavak törlése" ("Poista opitut sanat") control there. Each keyboard has its own page: the Hungarian keyboard's is under "Finomhangolás" ("Hienosäätö"), and the Finnish keyboard's is on the "Finn billentyűzet" ("Suomi-näppäimistö") page. Individual QuickFill values can be deleted by clearing the corresponding fields.</p>
-<p>The "Felhasználó törlése" ("Poista käyttäjä", Delete user) control at the bottom of the App deletes, in one step, your QuickFill values, the personal language models of both keyboards and their iCloud backups, the local counters, and any analytics still waiting on the device, deletes the rotating analytics identifier and the installation identifier described in Section 6, and turns the optional analytics (Section 4) off. The usage and setup statistics switch (Section 6) keeps its position. Keyboard preferences are kept. Purchases, subscriptions, and benefits determined from Apple's records (Section 7) are not affected.</p>
+<p>The learned and manually added words and phrases, their shortcuts, and the words you asked the keyboard not to suggest, can be viewed, edited and deleted one by one on the "Saját szavak" ("Omat sanat") page of the App, and deleted together using the "Megtanult szavak törlése" ("Poista opitut sanat") control there. The page is under "Finomhangolás" ("Hienosäätö") and shows the words of the keyboard that belongs to the language of the App's interface: the Hungarian keyboard's when the App is in Hungarian, and the Finnish keyboard's when it is in Finnish. Individual QuickFill values can be deleted by clearing the corresponding fields.</p>
+<p>Clipboard history ("Vágólap-előzmények", "Leikepöydän historia"), from version 2.3 of the App: this feature is off by default, and while it is off the keyboards do not read the clipboard for it. If you switch it on, a keyboard that is open, has Full Access, and is not in a password, one-time code, or payment card field reads the text on the clipboard, whichever app it was copied from, so that you can insert it again. iOS may ask for your permission each time; you can change this in the iOS Settings ("Paste from Other Apps").</p>
+<p>The history keeps the last 1, 3, 5, or 10 copied texts, as you choose. It does not judge what a text contains: anything you copy while the feature is on may be stored, including passwords and other sensitive information. Images, and texts longer than 5,000 characters, are not stored.</p>
+<p>The copied texts are kept encrypted in the iOS Keychain of your device. They can be read only while the device is unlocked, are not transferred to another device, and are never included in our iCloud backup, in analytics, or in what the keyboard learns. We never receive them. If you insert a text from the history, it becomes part of the text field you insert it into.</p>
+<p>A copied text expires after 1, 3, or 7 days, as you choose, and is erased the next time one of the keyboards or the App runs after that. You can delete the texts one by one or all together in the keyboard, or all together in the App. Switching the feature off deletes all of them.</p>
+<p>The "Felhasználó törlése" ("Poista käyttäjä", Delete user) control at the bottom of the App deletes, in one step, your QuickFill values, the clipboard history, the personal language models of both keyboards and their iCloud backups, the local counters, and any analytics still waiting on the device, deletes the rotating analytics identifier and the installation identifier described in Section 6, and turns the optional analytics (Section 4) off. The usage and setup statistics switch (Section 6) keeps its position. Keyboard preferences are kept. Purchases, subscriptions, and benefits determined from Apple's records (Section 7) are not affected.</p>
 <p>Password fields and other fields identified as secure are excluded from learning and usage statistics.</p>
 <h2>3. Full Access</h2>
-<p>iOS may ask you to enable "Allow Full Access" for the keyboard. Full Access allows the keyboards and the containing App to use a shared on-device container for settings, QuickFill values, locally learned information, and pending telemetry.</p>
+<p>iOS may ask you to enable "Allow Full Access" for the keyboard. Full Access allows the keyboards and the containing App to use a shared on-device container for settings, QuickFill values, the clipboard history, locally learned information, and pending telemetry. Reading the clipboard also requires Full Access.</p>
 <p>Although iOS technically permits a keyboard with Full Access to use the network, the App's keyboard extensions do not make network connections. Any permitted upload is performed by the containing App.</p>
 <p>The basic keyboard remains usable if Full Access is not granted, although features that depend on shared storage may be unavailable.</p>
 <h2>4. Optional Analytics and Keyboard Improvement Data</h2>
@@ -95,18 +100,18 @@
 <p>The keyboard may calculate and buffer eligible dictionary-based counters locally. While analytics sharing is disabled, those counters are not transmitted. If you later enable analytics, eligible locally buffered counters may be included in a subsequent upload.</p>
 <p>When analytics sharing is enabled, the following categories may be transmitted:</p>
 <p>Dictionary-coded word statistics</p>
-<p>For a word already present in the shipped dictionary, the App can replace the word with its numerical position, or "word ID," within a particular dictionary version. The Hungarian and the Finnish keyboard each have their own dictionary, and an ID always refers to the dictionary of the keyboard you typed with. It may also record pairs of IDs representing which known dictionary word followed another, and pairs of IDs representing which known dictionary word you chose when the suggestion bar showed it below a different word in the first position.</p>
+<p>For a word already present in the shipped dictionary, the App can replace the word with its numerical position, or "word ID," within a particular dictionary version. The Hungarian and the Finnish keyboard each have their own dictionary, and an ID always refers to the dictionary of the keyboard you typed with. It may also record pairs of IDs representing which known dictionary word followed another, and pairs of IDs representing which known dictionary word you chose when the suggestion bar showed it below a different word in the first position. It may also record the IDs of dictionary words you asked the keyboard not to suggest, so that words nobody wants can be taken out of the suggestions.</p>
 <p>These IDs are coded representations of dictionary entries, not raw text and not cryptographically irreversible values. We maintain the corresponding dictionary versions and may therefore interpret an ID as the matching dictionary entry. However:</p>
 <ul>
 <li>text that is not present in the dictionary cannot be represented or transmitted through this system</li>
 <li>full sentences, message contents, and surrounding text are not transmitted</li>
 <li>exact occurrence counts are not transmitted</li>
-<li>a word or pair must be observed at least twice on your device before it is eligible for upload</li>
+<li>a word or pair must be observed at least twice on your device before it is eligible for upload; a dictionary word you asked the keyboard not to suggest is eligible after the first time, because that is a deliberate choice</li>
 <li>counts are converted into broad base-2 frequency ranges</li>
 <li>data from secure fields is excluded</li>
 </ul>
 <p>A known dictionary word used as a personal name, address component, or in another context may still be represented if the host application does not identify the field as sensitive or machine-formatted text.</p>
-<p>Word and pair statistics are used to improve dictionary ranking, autocorrection, and next-word suggestions. A word or pair is included in model-development reports only after it has been received from at least 10 distinct rotating identifiers within the same calendar month. This threshold applies to development reports and does not mean that the original server-side contribution does not exist before the threshold is reached.</p>
+<p>Word and pair statistics are used to improve dictionary ranking, autocorrection, and next-word suggestions. A word or pair, including a word people asked not to be suggested, is included in model-development reports only after it has been received from at least 10 distinct rotating identifiers within the same calendar month. This threshold applies to development reports and does not mean that the original server-side contribution does not exist before the threshold is reached.</p>
 <p>Technical and interaction diagnostics</p>
 <p>We may collect:</p>
 <ul>
@@ -116,20 +121,19 @@
 <li>enabled keyboard settings, such as the autocorrection level, automatic capitalization, swipe typing, and the number row</li>
 <li>keyboard launch, drawing, dictionary-loading, memory, and background-upload measurements</li>
 <li>whether Full Access was available</li>
-<li>daily totals describing the suggestion bar, grouped by: whether it predicted the next word or completed a started word; whether a suggestion was accepted, was shown but typed manually, or was not shown; which position and which suggestion source it came from; word length (grouped above 12 letters); how many letters had been typed; and whether the word is in the dictionary</li>
+<li>daily totals describing the suggestion bar, grouped by: whether it predicted the next word or completed a started word; whether a suggestion was accepted, was shown but typed manually, or was not shown; which position and which suggestion source it came from; word length (grouped above 12 letters); how many letters had been typed; and whether the word is in the dictionary; while we compare two ways of ordering the suggestions, also which of the two was in use</li>
 <li>correction type, and whether a correction was reversed with the backspace key or by deleting back into it</li>
 <li>daily totals describing how the autocorrection would have handled finished words, grouped by: the kind of correction considered, a coarse confidence level, whether it was applied, and whether the word then stayed, was changed by you to the proposed word or to another word, or had its correction reversed</li>
 <li>daily totals describing words you went back and changed, grouped by the kind of change (accent, one letter replaced, one letter added or missing, two letters swapped, or more), whether the original and the changed word are in the dictionary, and word length; where exactly one letter was replaced, the letter typed and the letter intended are included</li>
 <li>daily totals, per letter key, of where on the key taps landed (a coarse grid of positions within the key), without any order or timing</li>
 <li>daily totals describing swiped words, grouped by: whether the swiped word stayed, was replaced from the suggestion bar, was deleted and typed or swiped again, or was changed by hand; the position of the word you ended up with among the keyboard's candidates and, if it was not among them, the general reason (the word has no letter keys, is in neither the dictionary nor your own words, was ranked too low, or did not fit the gesture), without the word; the kind of change; a coarse confidence level; word length and swipe length groups; the keyboard layout and orientation; the decoding time; whether the gesture started upward, whether it started in the middle of a word, and whether the first letter typed after deleting it was the long vowel of the key it started on; where exactly one letter differed, the letter written and the letter intended are included</li>
 <li>daily totals, per letter key, of how far swipe gestures passed from the key's centre (a coarse grid), without the gesture path, any order, or timing</li>
-</ul>
-<p>These totals contain no words and no text. Words you have told the keyboard not to correct, by reversing a correction, are remembered only on your device, together with the other learned words, and are erased with them.</p>
-<ul>
+<li>daily totals describing the AI text fix, which runs on your device, grouped by: how it was started; whether the fix was shown, applied, taken back, found nothing to change, or failed; a range for the number of words in the text; and whether a word of the original was missing from the fix (yes or no, not which word); with the number of changes of each kind (such as accents, commas, capital letters, or spacing) and the time the fix took -- never the text or the words changed</li>
 <li>event and upload timestamps (suggestion totals carry only the time of their latest word)</li>
 <li>a randomly generated analytics identifier that normally rotates every 30 days</li>
 <li>an optional short diagnostic label if you voluntarily set one</li>
 </ul>
+<p>These totals contain no words and no text. Words you have told the keyboard not to correct, by reversing a correction, are remembered only on your device, together with the other learned words, and are erased with them.</p>
 <p>The analytics identifier is not the IDFA, an Apple ID, or a permanent hardware identifier. Because the App has no accounts, analytics records are not connected to an account.</p>
 <h2>5. How Analytics Is Transmitted</h2>
 <p>Pending analytics is written to the shared on-device App container. If you have enabled analytics, the containing App may upload it over an encrypted HTTPS connection when the App is opened or through an iOS background task.</p>
@@ -144,11 +148,12 @@
 <li>the time the App was first opened, the time it was last opened, and the number of times it was opened</li>
 <li>onboarding progress: whether it was started, the furthest page reached, and whether it was completed</li>
 <li>the language of the App's interface, and which of the App's keyboards (Hungarian, Finnish) have appeared on screen</li>
-<li>whether the keyboard setup screen in Settings was opened, whether one of the App's keyboards was enabled, whether it was opened in a text field, whether anything was typed with it, and whether Full Access was granted</li>
-<li>the number of keyboard sessions, the number of days the keyboard was used, and per-day totals of App openings and keyboard sessions</li>
+<li>whether the keyboard setup screen in Settings was opened, whether one of the App's keyboards was enabled, whether it was opened in a text field, whether anything was typed with it, and whether Full Access was granted -- and, for each of these steps and the onboarding, when it first happened</li>
+<li>the number of keyboard sessions, the time of the latest one, the number of days the keyboard was used, and per-day totals of App openings and keyboard sessions</li>
 <li>the keyboard settings that are switched on, such as the autocorrection level, automatic capitalization, the number row, and the keyboard style, and for bilingual typing the chosen second language, how it switches, its correction level, and whether swiping works in it</li>
 <li>the number of QuickFill items that are filled in, but never their contents</li>
-<li>how many times certain features were opened or used: the translator, the calculator, the AI text fix, the emoji and sticker pages, QuickFill insertions, and the style and key settings screens -- counts only, never the text, language, result, or value involved</li>
+<li>how many times certain features were opened or used: the translator, the calculator, the AI text fix, the emoji and sticker pages, stickers copied (not which one), QuickFill insertions, putting the keyboard away with the pull gesture, switching to the next keyboard from ours, the style and key settings screens, postponing the keyboard setup, tapping a reminder that the keyboard is not switched on yet, and opening the share sheet to recommend the App (not whether, where, or to whom it was sent) -- counts only, never the text, language, result, or value involved</li>
+<li>whether an English keyboard is switched on in iOS next to ours; this is a yes or no, never the list of your keyboards</li>
 <li>how many times the premium offer was shown, which part of the App opened it most recently, and how many purchases were completed on it</li>
 <li>which premium plan is active (none, monthly, yearly, or lifetime), whether it is in its free trial, whether it renews, and whether the early-user benefit applies -- never a receipt, a transaction identifier, a price, or your Apple Account</li>
 <li>whether the optional analytics switch (Section 4) is on</li>
@@ -200,13 +205,13 @@
 </ul>
 <p>You may withdraw analytics consent at any time without affecting the lawfulness of processing performed before withdrawal.</p>
 <h2>11. Retention and Deletion</h2>
-<p>On-device preferences, QuickFill values, personal learning data, and local counters remain until you clear them, use "Felhasználó törlése" ("Poista käyttäjä", Delete user), delete the relevant App data, or remove the App. "Felhasználó törlése" keeps keyboard preferences.</p>
+<p>The clipboard history is kept for the time you choose, as described in Section 2. On-device preferences, QuickFill values, personal learning data, and local counters remain until you clear them, use "Felhasználó törlése" ("Poista käyttäjä", Delete user), delete the relevant App data, or remove the App. "Felhasználó törlése" keeps keyboard preferences.</p>
 <p>The iCloud backup remains in your iCloud until you delete it as described in Section 2 or in the iCloud storage settings of iOS. Switching the backup off, or removing the App, does not delete it.</p>
 <p>Pending telemetry remains locally until it is successfully transmitted, becomes unusable because of a dictionary change, is deleted with "Felhasználó törlése", or the local App data is removed.</p>
 <p>Uploaded pseudonymous telemetry is deleted automatically on a schedule:</p>
 <ul>
 <li>technical and interaction diagnostics: 90 days</li>
-<li>dictionary-coded word, word-pair, and suggestion-choice rows: 180 days, rounded up to the end of the calendar month</li>
+<li>dictionary-coded word, word-pair, suggestion-choice, and unwanted-suggestion rows: 180 days, rounded up to the end of the calendar month</li>
 <li>device integrity keys: 45 days after their last use; integrity challenges: 5 minutes</li>
 <li>usage and setup statistics (Section 6): 400 days after the installation was last seen; per-day totals: 400 days; an installation marked deleted through "Felhasználó törlése": 30 days</li>
 <li>feedback messages (Section 8): 365 days; per-device daily message counters: 2 days</li>
